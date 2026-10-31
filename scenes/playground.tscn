@@ -2,13 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://dqgm1ww5ontlw" path="res://scenes/terrain_manager.tscn" id="2_kddj0"]
 [ext_resource type="PackedScene" uid="uid://b2xefofu1oew4" path="res://scenes/ball.tscn" id="3_kddj0"]
+[ext_resource type="PackedScene" uid="uid://bog0rbwm3hvd5" path="res://scenes/small_player_spider.tscn" id="4_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://b3gmsj5dehjgb" path="res://scenes/spider.tscn" id="4_q8s1k"]
-[ext_resource type="PackedScene" uid="uid://dt783d7h572eh" path="res://scenes/player_spider.tscn" id="5_mm0a5"]
 
 [node name="Playground" type="Node2D" unique_id=809575267]
 
 [node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player") instance=ExtResource("2_kddj0")]
-player = NodePath("../Spider2")
+player = NodePath("../PlayerSpider")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=801972283]
 
@@ -35,5 +35,4 @@ position = Vector2(168.00002, -123)
 [node name="Spider" parent="." unique_id=425102321 instance=ExtResource("4_q8s1k")]
 position = Vector2(-610, -12)
 
-[node name="Spider2" parent="." unique_id=1529475284 instance=ExtResource("5_mm0a5")]
-position = Vector2(-2, 112)
+[node name="PlayerSpider" parent="." unique_id=1125337815 instance=ExtResource("4_mm0a5")]

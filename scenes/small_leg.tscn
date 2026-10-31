@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ylc702c8hajx"]
+
+[ext_resource type="Script" uid="uid://8r7e150m4lpl" path="res://scripts/leg.gd" id="1_jb6yw"]
+[ext_resource type="Texture2D" uid="uid://dehw3pf045ta1" path="res://assets/test_images/leg.svg" id="2_qtt7g"]
+
+[node name="Leg" type="Marker2D" unique_id=840505846]
+script = ExtResource("1_jb6yw")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1113235087]
+position = Vector2(24, 0)
+scale = Vector2(0.515, 1)
+texture = ExtResource("2_qtt7g")
+
+[node name="Joint1" type="Marker2D" parent="." unique_id=1542553865]
+position = Vector2(47, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Joint1" unique_id=1645617291]
+position = Vector2(37, 0)
+scale = Vector2(0.74, 1)
+texture = ExtResource("2_qtt7g")
+
+[node name="Joint2" type="Marker2D" parent="Joint1" unique_id=1275008029]
+position = Vector2(74, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Joint1/Joint2" unique_id=1574530107]
+position = Vector2(25, 0)
+scale = Vector2(0.535, 1)
+texture = ExtResource("2_qtt7g")
+
+[node name="Hand" type="Marker2D" parent="Joint1/Joint2" unique_id=329607048]
+position = Vector2(52, 0)

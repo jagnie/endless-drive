@@ -11,6 +11,9 @@ radius = 60.41523
 script = ExtResource("1_8hulj")
 x_speed = 150.0
 y_speed = 80.0
+y_acceleration = 300.0
+step_rate = 0.4
+acceleration = 200.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1879743384]
 shape = SubResource("CircleShape2D_lnniq")

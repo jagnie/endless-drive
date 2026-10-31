@@ -11,8 +11,8 @@ extends CharacterBody2D
 @onready var back_legs : Array[Node] = $BackLegs.get_children()
 
 @export_group("movement")
-@export var x_speed := 20.0
-@export var y_speed := 40.0
+@export var x_speed := 100.0
+@export var y_speed := 80.0
 @export var y_acceleration := 100.0
 @export var y_drag := 60.0
 @export var step_rate := 0.6
