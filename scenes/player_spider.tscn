@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dt783d7h572eh"]
+
+[ext_resource type="Script" uid="uid://bvwncnm8m3g1f" path="res://scripts/player_spider.gd" id="1_8hulj"]
+[ext_resource type="PackedScene" uid="uid://dbb51c2402ld6" path="res://scenes/leg.tscn" id="2_bm53n"]
+[ext_resource type="Texture2D" uid="uid://b8s3sulsv8ua1" path="res://assets/test_images/ball.svg" id="3_crwqd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lnniq"]
+radius = 60.41523
+
+[node name="PlayerSpider" type="CharacterBody2D" unique_id=425102321]
+script = ExtResource("1_8hulj")
+x_speed = 150.0
+y_speed = 80.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1879743384]
+shape = SubResource("CircleShape2D_lnniq")
+
+[node name="FrontLegs" type="Node2D" parent="." unique_id=1108992249]
+position = Vector2(26, 20)
+
+[node name="Leg" parent="FrontLegs" unique_id=840505846 instance=ExtResource("2_bm53n")]
+
+[node name="Leg2" parent="FrontLegs" unique_id=1425700639 instance=ExtResource("2_bm53n")]
+position = Vector2(14, 0)
+
+[node name="BackLegs" type="Node2D" parent="." unique_id=29387281]
+position = Vector2(-40, 20)
+
+[node name="Leg" parent="BackLegs" unique_id=619807210 instance=ExtResource("2_bm53n")]
+flipped = false
+
+[node name="Leg2" parent="BackLegs" unique_id=2036141667 instance=ExtResource("2_bm53n")]
+position = Vector2(14, 0)
+flipped = false
+
+[node name="LowMidCheck" type="RayCast2D" parent="." unique_id=784895102]
+target_position = Vector2(0, 220)
+
+[node name="HighMidCheck" type="RayCast2D" parent="." unique_id=1424937853]
+target_position = Vector2(0, 200)
+
+[node name="FrontCheck" type="RayCast2D" parent="." unique_id=1052134829]
+position = Vector2(114, 0)
+target_position = Vector2(0, 500)
+
+[node name="BackCheck" type="RayCast2D" parent="." unique_id=292543502]
+position = Vector2(-99, 0)
+target_position = Vector2(0, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=849162983]
+texture = ExtResource("3_crwqd")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=728228637]

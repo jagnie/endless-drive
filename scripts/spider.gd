@@ -11,8 +11,12 @@ extends CharacterBody2D
 @onready var back_legs : Array[Node] = $BackLegs.get_children()
 
 @export_group("movement")
-@export var x_speed = 20.0
-@export var y_speed = 40.0
+@export var x_speed := 20.0
+@export var y_speed := 40.0
+@export var y_acceleration := 100.0
+@export var y_drag := 60.0
+
+var vertical_velocity := 0.0
 
 @export var step_rate := 0.6
 var time_since_last_step := 0.0
@@ -32,11 +36,20 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var move_vec := Vector2(x_speed, 0)
+	var target_y_speed := 0.0
+	
 	if high_mid_check.is_colliding(): #if we're too low
-		move_vec.y = -y_speed
+		target_y_speed = -y_speed
 	elif !low_mid_check.is_colliding(): #if we're too high
-		move_vec.y = y_speed
+		target_y_speed = y_speed
+	
+	#gradually accelerate to the speed we want
+	var acceleration := y_acceleration
+	if target_y_speed == 0.0:
+		acceleration = y_drag
+	
+	vertical_velocity = move_toward(vertical_velocity, target_y_speed, acceleration * delta)
+	var move_vec := Vector2(x_speed, vertical_velocity)
 	move_and_collide(move_vec * delta)
 
 
