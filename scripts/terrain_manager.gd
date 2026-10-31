@@ -1,0 +1,72 @@
+extends Node2D
+
+@export var chunk_scene: PackedScene
+@export var player: Node2D
+
+@export var chunk_width: float = 1400.0
+@export var chunks_ahead: int = 3
+@export var chunks_behind: int = 1
+
+@export var world_seed := 12345
+
+#seed input spot
+@onready var seed_input : LineEdit = $"../CanvasLayer/SeedInput"
+
+var chunks: Dictionary = {}
+
+
+func _ready() -> void:
+	seed_input.text = str(world_seed)
+	seed_input.text_submitted.connect(_on_seed_submitted)
+	update_chunks()
+
+
+func _on_seed_submitted(text: String) -> void:
+	var input_text := text.strip_edges()
+	world_seed = input_text.to_int()
+	#remove old chunks
+	for chunk in chunks.values():
+		chunk.queue_free()
+	chunks.clear()
+	# make new chunks
+	update_chunks()
+	seed_input.release_focus()
+
+
+func _process(_delta: float) -> void:
+	if player == null or chunk_scene == null:
+		return
+	update_chunks()
+
+
+func update_chunks() -> void:
+	if player == null or chunk_scene == null:
+		return
+	
+	var current_chunk := int(floor(player.global_position.x / chunk_width))
+	var first_chunk := current_chunk - chunks_behind
+	var last_chunk := current_chunk + chunks_ahead
+	
+	#making the needed chunks
+	for chunk_idx in range(first_chunk, last_chunk + 1):
+		if not chunks.has(chunk_idx):
+			create_chunk(chunk_idx)
+	#removing unnecessary chunks that are too far
+	for chunk_idx in chunks.keys():
+		if chunk_idx < first_chunk or chunk_idx > last_chunk:
+			chunks[chunk_idx].queue_free()
+			chunks.erase(chunk_idx)
+
+
+func create_chunk(chunk_idx: int) -> void:
+	var chunk = chunk_scene.instantiate()
+	var offset := float(chunk_idx)*chunk_width
+	
+	#setting properties vefore the node is added to scene
+	chunk.terrain_width = chunk_width
+	chunk.world_offset = offset
+	chunk.world_seed = world_seed
+	#add chunk to world
+	chunk.position = Vector2(offset, 0.0)
+	add_child(chunk)
+	chunks[chunk_idx] = chunk

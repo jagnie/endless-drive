@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://rjmuo1c7ot1u"]
+
+[ext_resource type="Script" uid="uid://banpmi6fewp3l" path="res://scripts/spider_bot_prototype1.gd" id="1_v4oil"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lnniq"]
+radius = 43.104523
+
+[node name="SpiderBot" type="CharacterBody2D" unique_id=1994653015]
+script = ExtResource("1_v4oil")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=200486348]
+shape = SubResource("CircleShape2D_lnniq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1326001527]
