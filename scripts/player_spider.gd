@@ -11,8 +11,8 @@ extends CharacterBody2D
 @onready var back_legs : Array[Node] = $BackLegs.get_children()
 
 @export_group("movement")
-@export var x_speed := 100.0
-@export var y_speed := 80.0
+@export var x_speed := 150.0
+@export var y_speed := 100.0
 @export var y_acceleration := 100.0
 @export var y_drag := 60.0
 @export var step_rate := 0.6
@@ -99,5 +99,8 @@ func stepping() -> void:
 	var target : Vector2 = sensor.get_collision_point()
 	
 	var speed_ratio := absf(horizontal_velocity) / maxf(x_speed, 1.0)
-	var step_rate := lerpf(0.4, 0.15, clampf(speed_ratio, 0.0, 1.0))
+	
+	var prediction_offset := horizontal_velocity * 0.45
+	target += Vector2(prediction_offset, 0.0)
+	var step_rate := lerpf(0.35, 0.12, clampf(speed_ratio, 0.0, 1.0))
 	leg.step(target, step_rate)

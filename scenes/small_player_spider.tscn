@@ -9,6 +9,8 @@ radius = 33.01515
 
 [node name="PlayerSpider" type="CharacterBody2D" unique_id=425102321]
 script = ExtResource("1_mh0j8")
+y_acceleration = 200.0
+y_drag = 30.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1879743384]
 shape = SubResource("CircleShape2D_lnniq")
@@ -32,17 +34,17 @@ flipped = false
 flipped = false
 
 [node name="LowMidCheck" type="RayCast2D" parent="." unique_id=784895102]
-target_position = Vector2(0, 110)
+target_position = Vector2(0, 130)
 
 [node name="HighMidCheck" type="RayCast2D" parent="." unique_id=1424937853]
 target_position = Vector2(0, 100)
 
 [node name="FrontCheck" type="RayCast2D" parent="." unique_id=1052134829]
-position = Vector2(71, 0)
+position = Vector2(62, 0)
 target_position = Vector2(0, 500)
 
 [node name="BackCheck" type="RayCast2D" parent="." unique_id=292543502]
-position = Vector2(-69, 1)
+position = Vector2(-55, 1)
 target_position = Vector2(0, 500)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=849162983]
