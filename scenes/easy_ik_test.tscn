@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://cf6rchivyg8qp"]
+
+[ext_resource type="Texture2D" uid="uid://b8s3sulsv8ua1" path="res://assets/test_images/ball.svg" id="1_6r812"]
+[ext_resource type="Texture2D" uid="uid://d3h38bgfb5s05" path="res://assets/test_images/rect1.svg" id="2_6r812"]
+[ext_resource type="Script" uid="uid://bc4e4t33jj45g" path="res://scripts/foot_positioner.gd" id="3_impbn"]
+[ext_resource type="Script" uid="uid://c604mredjg6pm" path="res://scripts/drag.gd" id="3_xcd2i"]
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_impbn"]
+target_nodepath = NodePath("../../IKTargets/LegR")
+tip_nodepath = NodePath("hip/legR/shinR/footR")
+ccdik_data_chain_length = 2
+joint_data/0/bone_index = 1
+joint_data/0/bone2d_node = NodePath("hip/legR")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = false
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 2
+joint_data/1/bone2d_node = NodePath("hip/legR/shinR")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = false
+joint_data/1/editor_draw_gizmo = true
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_lnniq"]
+target_nodepath = NodePath("../../IKTargets/LegL")
+tip_nodepath = NodePath("hip/legL/shinL/footL")
+ccdik_data_chain_length = 2
+joint_data/0/bone_index = 4
+joint_data/0/bone2d_node = NodePath("hip/legL")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = false
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 5
+joint_data/1/bone2d_node = NodePath("hip/legL/shinL")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = false
+joint_data/1/editor_draw_gizmo = true
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_6r812"]
+enabled = true
+strength = 0.8
+modification_count = 2
+modifications/0 = SubResource("SkeletonModification2DCCDIK_impbn")
+modifications/1 = SubResource("SkeletonModification2DCCDIK_lnniq")
+
+[node name="EasyIKTest" type="Node2D" unique_id=1518153733]
+
+[node name="IKTargets" type="Node2D" parent="." unique_id=1343986180]
+
+[node name="LegR" type="Node2D" parent="IKTargets" unique_id=1430068065]
+position = Vector2(30, 206)
+
+[node name="LegL" type="Node2D" parent="IKTargets" unique_id=1462063114]
+position = Vector2(-30, 227)
+
+[node name="Sprites" type="Node2D" parent="." unique_id=1103995783]
+
+[node name="Body" type="Sprite2D" parent="Sprites" unique_id=622606909]
+position = Vector2(0, -6)
+texture = ExtResource("1_6r812")
+
+[node name="LegR" type="Sprite2D" parent="Sprites" unique_id=386236206]
+modulate = Color(0.24940869, 0.18074325, 4.813075e-08, 1)
+position = Vector2(24, 22)
+rotation = -0.119515084
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("2_6r812")
+offset = Vector2(1.5, 51.5)
+
+[node name="ShinR" type="Sprite2D" parent="Sprites" unique_id=581875540]
+position = Vector2(43.350067, 124.42348)
+rotation = 0.09104039
+scale = Vector2(0.9999998, 0.9999998)
+texture = ExtResource("2_6r812")
+offset = Vector2(-5.5, 52.5)
+
+[node name="LegL" type="Sprite2D" parent="Sprites" unique_id=503159686]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-28, 23)
+rotation = 0.001932145
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("2_6r812")
+offset = Vector2(2.5, 50.5)
+
+[node name="ShinL" type="Sprite2D" parent="Sprites" unique_id=1577508190]
+position = Vector2(-22.19902, 126.01137)
+rotation = 0.0069987345
+scale = Vector2(0.9999998, 0.9999998)
+texture = ExtResource("2_6r812")
+offset = Vector2(-3.5, 52.5)
+
+[node name="Bones" type="Node2D" parent="." unique_id=396728599]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="Bones" unique_id=190838184]
+position = Vector2(0, -6)
+modification_stack = SubResource("SkeletonModificationStack2D_6r812")
+
+[node name="hip" type="Bone2D" parent="Bones/Skeleton2D" unique_id=716648875]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+script = ExtResource("3_xcd2i")
+
+[node name="legR" type="Bone2D" parent="Bones/Skeleton2D/hip" unique_id=1823738158]
+position = Vector2(24, 28)
+rest = Transform2D(1, 0, 0, 1, 24, 28)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="shinR" type="Bone2D" parent="Bones/Skeleton2D/hip/legR" unique_id=1801671384]
+position = Vector2(7, 104)
+rest = Transform2D(1, 0, 0, 1, 7, 104)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="footR" type="Bone2D" parent="Bones/Skeleton2D/hip/legR/shinR" unique_id=1557489775]
+position = Vector2(-9, 108)
+rest = Transform2D(1, 0, 0, 1, -9, 108)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bones/Skeleton2D/hip/legR/shinR" unique_id=184314314]
+remote_path = NodePath("../../../../../../Sprites/ShinR")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bones/Skeleton2D/hip/legR" unique_id=466855582]
+remote_path = NodePath("../../../../../Sprites/LegR")
+
+[node name="legL" type="Bone2D" parent="Bones/Skeleton2D/hip" unique_id=1732158887]
+position = Vector2(-28, 29)
+rest = Transform2D(1, 0, 0, 1, -28, 29)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="shinL" type="Bone2D" parent="Bones/Skeleton2D/hip/legL" unique_id=265574574]
+position = Vector2(6, 103)
+rest = Transform2D(1, 0, 0, 1, 6, 103)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="footL" type="Bone2D" parent="Bones/Skeleton2D/hip/legL/shinL" unique_id=1406929465]
+position = Vector2(-7, 103)
+rest = Transform2D(1, 0, 0, 1, -7, 103)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bones/Skeleton2D/hip/legL/shinL" unique_id=2117657603]
+remote_path = NodePath("../../../../../../Sprites/ShinL")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bones/Skeleton2D/hip/legL" unique_id=1612786149]
+remote_path = NodePath("../../../../../Sprites/LegL")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Bones/Skeleton2D/hip" unique_id=342147724]
+remote_path = NodePath("../../../../Sprites/Body")
+
+[node name="FootPositionerR" type="Node2D" parent="." unique_id=2067543213 node_paths=PackedStringArray("character_object", "ik_target", "other_foot")]
+script = ExtResource("3_impbn")
+character_object = NodePath("../Sprites/Body")
+ik_target = NodePath("../IKTargets/LegR")
+other_foot = NodePath("../FootPositionerL")
+lerp = 1.0
+foot_displacement_x = 0.5
+metadata/_custom_type_script = "uid://bc4e4t33jj45g"
+
+[node name="FootPositionerL" type="Node2D" parent="." unique_id=453928696 node_paths=PackedStringArray("character_object", "ik_target", "other_foot")]
+position = Vector2(-1, 0)
+script = ExtResource("3_impbn")
+character_object = NodePath("../Sprites/Body")
+ik_target = NodePath("../IKTargets/LegL")
+other_foot = NodePath("../FootPositionerR")
+lerp = 0.01
+foot_displacement_x = -0.5
+metadata/_custom_type_script = "uid://bc4e4t33jj45g"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=139332807]
