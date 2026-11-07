@@ -1,10 +1,11 @@
 extends CharacterBody2D
 
 #get the sensors
-@onready var front_check := $FrontCheck #where the front legs go
-@onready var back_check := $BackCheck #where the back legs go
 @onready var high_mid_check := $HighMidCheck
 @onready var low_mid_check := $LowMidCheck
+#where the legs want to go
+@onready var front_rays : Array[Node] = $FrontRays.get_children()
+@onready var back_rays : Array[Node] = $BackRays.get_children()
 
 #get the legs
 @onready var front_legs : Array[Node] = $FrontLegs.get_children()
@@ -35,8 +36,11 @@ var use_front := false
 
 
 func _ready() -> void:
-	front_check.force_raycast_update()
-	back_check.force_raycast_update()
+	for ray in front_rays:
+		if ray is RayCast2D: ray.force_raycast_update()
+	for ray in back_rays:
+		if ray is RayCast2D: ray.force_raycast_update()
+	
 	for i in range(front_legs.size() + back_legs.size()):
 		stepping()
 
@@ -83,24 +87,26 @@ func _process(delta: float) -> void:
 
 func stepping() -> void:
 	var leg : Node = null
-	var sensor : Node = null
+	var sensor : RayCast2D = null
 	if use_front:
 		leg = front_legs[cur_f_leg]
-		cur_f_leg += 1
-		cur_f_leg %= front_legs.size()
-		sensor = front_check
+		#cur_f_leg += 1
+		#cur_f_leg %= front_legs.size()
+		sensor = front_rays[cur_f_leg] as RayCast2D
+		cur_f_leg = (cur_f_leg+1) % front_legs.size()
 	else:
 		leg = back_legs[cur_b_leg]
-		cur_b_leg += 1
-		cur_b_leg %= back_legs.size()
-		sensor = back_check
+		#cur_b_leg += 1
+		#cur_b_leg %= back_legs.size()
+		sensor = back_rays[cur_b_leg] as RayCast2D
+		cur_b_leg = (cur_b_leg + 1) % back_legs.size()
 	use_front = !use_front
 	
 	var target : Vector2 = sensor.get_collision_point()
 	
 	var speed_ratio := absf(horizontal_velocity) / maxf(x_speed, 1.0)
 	
-	var prediction_offset := horizontal_velocity * 0.45
+	var prediction_offset := horizontal_velocity * 0.35
 	target += Vector2(prediction_offset, 0.0)
 	var step_rate := lerpf(0.35, 0.12, clampf(speed_ratio, 0.0, 1.0))
 	leg.step(target, step_rate)

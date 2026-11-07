@@ -39,16 +39,28 @@ target_position = Vector2(0, 130)
 [node name="HighMidCheck" type="RayCast2D" parent="." unique_id=1424937853]
 target_position = Vector2(0, 100)
 
-[node name="FrontCheck" type="RayCast2D" parent="." unique_id=1052134829]
-position = Vector2(62, 0)
-target_position = Vector2(0, 500)
-
-[node name="BackCheck" type="RayCast2D" parent="." unique_id=292543502]
-position = Vector2(-55, 1)
-target_position = Vector2(0, 500)
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=849162983]
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("3_tw66p")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=728228637]
+
+[node name="FrontRays" type="Node2D" parent="." unique_id=217596909]
+position = Vector2(61, 0)
+
+[node name="RayCast2D" type="RayCast2D" parent="FrontRays" unique_id=567016332]
+target_position = Vector2(0, 500)
+
+[node name="RayCast2D2" type="RayCast2D" parent="FrontRays" unique_id=329789996]
+position = Vector2(21, 0)
+target_position = Vector2(0, 500)
+
+[node name="BackRays" type="Node2D" parent="." unique_id=820290238]
+position = Vector2(-55, 0)
+
+[node name="RayCast2D" type="RayCast2D" parent="BackRays" unique_id=1976336245]
+target_position = Vector2(0, 500)
+
+[node name="RayCast2D2" type="RayCast2D" parent="BackRays" unique_id=1541410691]
+position = Vector2(-17, 0)
+target_position = Vector2(0, 500)
