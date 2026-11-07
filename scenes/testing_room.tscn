@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://bat5tu315xs2v"]
 
-[ext_resource type="PackedScene" uid="uid://dt783d7h572eh" path="res://scenes/player_spider.tscn" id="1_6lgq8"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnniq"]
 size = Vector2(1154.5, 188)
 
@@ -27,6 +25,3 @@ position = Vector2(-12, 132)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor2" unique_id=1767094850]
 position = Vector2(1235, 263)
 shape = SubResource("RectangleShape2D_w8mm8")
-
-[node name="PlayerSpider" parent="." unique_id=425102321 instance=ExtResource("1_6lgq8")]
-position = Vector2(15, 92)

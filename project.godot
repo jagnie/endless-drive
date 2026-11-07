@@ -23,7 +23,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/easyik/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 

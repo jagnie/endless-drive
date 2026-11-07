@@ -5,6 +5,7 @@
 
 [node name="Leg" type="Marker2D" unique_id=840505846]
 script = ExtResource("1_7uwbf")
+min_dist = 50
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1113235087]
 position = Vector2(50, 0)

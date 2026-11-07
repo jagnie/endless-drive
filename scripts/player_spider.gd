@@ -97,4 +97,7 @@ func stepping() -> void:
 	use_front = !use_front
 	
 	var target : Vector2 = sensor.get_collision_point()
-	leg.step(target)
+	
+	var speed_ratio := absf(horizontal_velocity) / maxf(x_speed, 1.0)
+	var step_rate := lerpf(0.4, 0.15, clampf(speed_ratio, 0.0, 1.0))
+	leg.step(target, step_rate)

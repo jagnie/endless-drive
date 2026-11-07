@@ -16,7 +16,7 @@ var goal_pos := Vector2()
 var int_pos := Vector2() #intermediate position
 var start_pos := Vector2()
 var step_height := 40.0
-var step_rate := 0.5
+var step_duration := 0.5
 var step_time := 0.0
 
 func _ready() -> void:
@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 	step_time += delta
 	var target_pos := Vector2()
 	#how far we are through a step
-	var t := step_time / step_rate
+	var t := step_time / step_duration
 	#if we're less than halfway through a step:
 	if t < 0.5:
 		target_pos = start_pos.lerp(int_pos, t/0.5)
@@ -90,10 +90,13 @@ func update_IK(target_pos : Vector2):
 	joint2.rotation = base_angles.C + next_angles.A
 
 
-func step(g_pos : Vector2):
+func step(g_pos : Vector2, duration: float = 0.5):
 	if goal_pos == g_pos:
 		return
 	goal_pos = g_pos
+	
+	step_duration = max(duration, 0.05)
+	
 	var hand_pos : Vector2 = hand.global_position
 	var highest : float = goal_pos.y
 	if hand_pos.y < highest:
