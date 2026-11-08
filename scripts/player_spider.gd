@@ -17,6 +17,8 @@ extends CharacterBody2D
 @export var y_acceleration := 100.0
 @export var y_drag := 60.0
 @export var step_rate := 0.6
+@export var height_offset := 110.0
+@export var height_tracking_speed := 3.0
 
 @export_group("player controls")
 @export var acceleration := 100.0
@@ -54,20 +56,33 @@ func _physics_process(delta: float) -> void:
 	
 	horizontal_velocity = move_toward(horizontal_velocity, target_x_speed, rate * delta)
 	
+	#up/down based on foot position
+	var legs : Array[Node] = front_legs + back_legs
+	if not legs.is_empty():
+		var total_foot_y := 0.0
+		for leg in legs:
+			total_foot_y += leg.hand.global_position.y
+		var avg := total_foot_y / legs.size()
+		var target_body_y := avg - height_offset
+		var diff = target_body_y - global_position.y
+		vertical_velocity = diff * height_tracking_speed
+	else:
+		vertical_velocity = move_toward(vertical_velocity, 0.0, y_drag * delta)
+	
 	#moving up and down automatically
-	var target_y_speed := 0.0
-	
-	if high_mid_check.is_colliding(): #if we're too low
-		target_y_speed = -y_speed
-	elif !low_mid_check.is_colliding(): #if we're too high
-		target_y_speed = y_speed
-	
-	#gradually accelerate to the speed we want
-	var acceleration := y_acceleration
-	if target_y_speed == 0.0:
-		acceleration = y_drag
-	
-	vertical_velocity = move_toward(vertical_velocity, target_y_speed, acceleration * delta)
+	#var target_y_speed := 0.0
+	#
+	#if high_mid_check.is_colliding(): #if we're too low
+		#target_y_speed = -y_speed
+	#elif !low_mid_check.is_colliding(): #if we're too high
+		#target_y_speed = y_speed
+	#
+	##gradually accelerate to the speed we want
+	#var acceleration := y_acceleration
+	#if target_y_speed == 0.0:
+		#acceleration = y_drag
+	#
+	#vertical_velocity = move_toward(vertical_velocity, target_y_speed, acceleration * delta)
 	var move_vec := Vector2(horizontal_velocity, vertical_velocity)
 	move_and_collide(move_vec * delta)
 
