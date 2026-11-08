@@ -68,6 +68,10 @@ func get_height(x : float) -> float:
 	return large + medium + fine
 
 
+func get_surface_y(world_x: float) -> float:
+	return ground_y - get_height(world_x)
+
+
 func rebuild_terrain() -> void:
 	if not is_node_ready():
 		return
@@ -99,10 +103,12 @@ func _draw() -> void:
 	
 	# closing surface beneath the screen
 	var polygon := surface_points.duplicate()
-	polygon.append(Vector2(terrain_width, 2000.0))
-	polygon.append(Vector2(0.0, 2000.0))
+	polygon[0].x -= 1.0
+	polygon[polygon.size() - 1].x += 1.0
+	polygon.append(Vector2(terrain_width + 1.0, terrain_depth))
+	polygon.append(Vector2(-1.0, terrain_depth))
 	
 	draw_colored_polygon(polygon, ground_color)
 	
 	#outline
-	draw_polyline(surface_points, outline_color, outline_width, true)
+	#draw_polyline(surface_points, outline_color, outline_width, true)

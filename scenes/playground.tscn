@@ -1,11 +1,44 @@
 [gd_scene format=3 uid="uid://bvtrgsrewdgnu"]
 
+[ext_resource type="Script" uid="uid://b6v8rcyh6m6x1" path="res://scripts/plant_manager.gd" id="1_mm0a5"]
+[ext_resource type="PackedScene" uid="uid://bu3pykrt2l4sq" path="res://scenes/plants/tree_1.tscn" id="2_emj6c"]
 [ext_resource type="PackedScene" uid="uid://dqgm1ww5ontlw" path="res://scenes/terrain_manager.tscn" id="2_kddj0"]
 [ext_resource type="PackedScene" uid="uid://b2xefofu1oew4" path="res://scenes/ball.tscn" id="3_kddj0"]
+[ext_resource type="PackedScene" uid="uid://cxa4hc555v0kn" path="res://scenes/plants/small_tree_1.tscn" id="3_mrac1"]
+[ext_resource type="PackedScene" uid="uid://bknbwq1htlg4k" path="res://scenes/plants/grass_1.tscn" id="4_2q4k0"]
 [ext_resource type="PackedScene" uid="uid://dvkiqkl11q1cs" path="res://scenes/player_mockup.tscn" id="4_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://b3gmsj5dehjgb" path="res://scenes/spider.tscn" id="4_q8s1k"]
+[ext_resource type="PackedScene" uid="uid://b0uwq8jf8xdmw" path="res://scenes/plants/grass_2.tscn" id="5_x1amm"]
 
 [node name="Playground" type="Node2D" unique_id=809575267]
+
+[node name="TreeManager" type="Node2D" parent="." unique_id=143381576 node_paths=PackedStringArray("terrain_manager")]
+script = ExtResource("1_mm0a5")
+terrain_manager = NodePath("../TerrainManager")
+plant_scene = Array[PackedScene]([ExtResource("2_emj6c"), ExtResource("3_mrac1")])
+spacing = 300.0
+random_offset = 100.0
+seed_offset = 300
+
+[node name="Balls" type="Node2D" parent="." unique_id=551109711]
+
+[node name="Ball1" parent="Balls" unique_id=767019889 instance=ExtResource("3_kddj0")]
+position = Vector2(256, -188)
+
+[node name="Ball2" parent="Balls" unique_id=35494556 instance=ExtResource("3_kddj0")]
+position = Vector2(312, -133)
+
+[node name="Ball3" parent="Balls" unique_id=771216556 instance=ExtResource("3_kddj0")]
+position = Vector2(168.00002, -123)
+
+[node name="GrassManager" type="Node2D" parent="." unique_id=343759057 node_paths=PackedStringArray("terrain_manager")]
+z_index = 2
+script = ExtResource("1_mm0a5")
+terrain_manager = NodePath("../TerrainManager")
+plant_scene = Array[PackedScene]([ExtResource("4_2q4k0"), ExtResource("5_x1amm")])
+spacing = 20.0
+random_offset = 20.0
+flip_chance = 0.6
 
 [node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player") instance=ExtResource("2_kddj0")]
 player = NodePath("../PlayerMockup")
@@ -20,17 +53,6 @@ offset_bottom = 39.0
 placeholder_text = "world seed"
 max_length = 10
 metadata/_edit_use_anchors_ = true
-
-[node name="Balls" type="Node2D" parent="." unique_id=551109711]
-
-[node name="Ball1" parent="Balls" unique_id=767019889 instance=ExtResource("3_kddj0")]
-position = Vector2(256, -188)
-
-[node name="Ball2" parent="Balls" unique_id=35494556 instance=ExtResource("3_kddj0")]
-position = Vector2(312, -133)
-
-[node name="Ball3" parent="Balls" unique_id=771216556 instance=ExtResource("3_kddj0")]
-position = Vector2(168.00002, -123)
 
 [node name="Spider" parent="." unique_id=425102321 instance=ExtResource("4_q8s1k")]
 position = Vector2(680, -263)

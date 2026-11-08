@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cxa4hc555v0kn"]
+
+[ext_resource type="Texture2D" uid="uid://cbaajdc6dvodb" path="res://assets/world/smalltree1.png" id="1_kturs"]
+
+[node name="SmallTree1" type="Sprite2D" unique_id=1865072690]
+texture = ExtResource("1_kturs")
+offset = Vector2(2, -42)
