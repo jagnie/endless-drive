@@ -36,3 +36,4 @@ position = Vector2(168.00002, -123)
 position = Vector2(-610, -12)
 
 [node name="PlayerSpider" parent="." unique_id=1125337815 instance=ExtResource("4_mm0a5")]
+x_speed = 200.0
