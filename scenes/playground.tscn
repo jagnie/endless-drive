@@ -43,13 +43,13 @@ color_3 = Color(0.9917515, 0.8621241, 0.7920166, 1)
 [node name="Balls" type="Node2D" parent="." unique_id=551109711]
 
 [node name="Ball1" parent="Balls" unique_id=767019889 instance=ExtResource("3_kddj0")]
-position = Vector2(256, -188)
+position = Vector2(973, -282)
 
 [node name="Ball2" parent="Balls" unique_id=35494556 instance=ExtResource("3_kddj0")]
-position = Vector2(312, -133)
+position = Vector2(1029, -227)
 
 [node name="Ball3" parent="Balls" unique_id=771216556 instance=ExtResource("3_kddj0")]
-position = Vector2(168.00002, -123)
+position = Vector2(885, -217)
 
 [node name="GrassManager" type="Node2D" parent="." unique_id=343759057 node_paths=PackedStringArray("terrain_manager")]
 z_index = 2
@@ -66,6 +66,7 @@ color_3 = Color(0.9924523, 0.9139773, 0.71833014, 1)
 
 [node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player") instance=ExtResource("2_kddj0")]
 player = NodePath("../PlayerMockup")
+total_chunks = 50
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=801972283]
 
@@ -91,14 +92,14 @@ position = Vector2(680, -263)
 [node name="Rocks" type="Node2D" parent="." unique_id=1455059819]
 
 [node name="Rock1" parent="Rocks" unique_id=1171013891 instance=ExtResource("10_x1amm")]
-position = Vector2(468, -94)
+position = Vector2(1185, -188)
 
 [node name="Rock2" parent="Rocks" unique_id=1598424085 instance=ExtResource("11_2bfhc")]
-position = Vector2(408, -171)
+position = Vector2(1125, -265)
 
 [node name="Rock3" parent="Rocks" unique_id=1814780216 instance=ExtResource("12_osidk")]
-position = Vector2(445, -183)
+position = Vector2(1162, -277)
 rotation = -0.3561165
 
 [node name="Rock4" parent="Rocks" unique_id=2011641180 instance=ExtResource("13_rlvb3")]
-position = Vector2(512, -241)
+position = Vector2(1229, -335)

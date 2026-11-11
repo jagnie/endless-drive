@@ -14,15 +14,29 @@ extends Node2D
 		rebuild_terrain()
 
 @export_group("biome noise")
-@export var biome_frequency := 0.0003
+@export var biome_frequency := 0.005
+@export_range(0.5, 1.0) var mountain_start := 0.6
 
 @export_group("noise parameters")
-@export var basic_amplifier : int = 100
-@export var mountain_amplifier : int = 1000
-@export var erosion_amplifier : int = 50
 @export var basic_frequency := 0.02
-@export var mountains_frequency := 0.003
+@export var mountains_frequency := 0.005
 @export var erosion_frequency := 0.005
+
+#AMPLIFIERS FOR DIFFERENT "BIOMES"
+@export_group("plains")
+@export var plains_basic := 20
+@export var plains_mountains := 20
+@export var plains_erosion := 15
+
+@export_group("hills")
+@export var hills_basic := 60
+@export var hills_mountains := 300
+@export var hills_erosion := 50
+
+@export_group("mountains")
+@export var mtn_basic := 50
+@export var mtn_mountains := 2000
+@export var mtn_erosion := 100
 
 @export_group("appearance")
 @export var ground_color: Color = Color.BLACK
@@ -57,28 +71,54 @@ func configure_noise() -> void:
 	noise_mountains.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	
 	noise_erosion.seed = world_seed + 2
-	noise_erosion.frequency = erosion_frequency
+	noise_erosion.frequency = erosion_frequency/sample_spacing
 	noise_erosion.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 
+
+func smooth_value(val: float) -> float:
+	var t := clampf(val, 0.0, 1.0)
+	return t*t*(3.0- 2.0*t)
 
 
 func get_biome(world_x : float) -> String:
 	var biome_value := (biome_noise.get_noise_1d(world_x) + 1.0) * 0.5
+	#0.0 - 0.5 - plains
+	#0.5 - x - hills
+	# x - 1.0 - mtn
 	if biome_value < 0.5:
 		return "plains"
-	elif biome_value > 0.75:
-		return "mountains" 
+	elif biome_value < mountain_start:
+		return "hills" 
 	else:
-		return "hills"
+		return "mountains"
 
 
 func get_height(x : float) -> float:
 	var biome_value := (biome_noise.get_noise_1d(x) + 1.0) * 0.5
 	
-	var base := noise_basic.get_noise_1d(x) * basic_amplifier
-	var mountain : float = abs(noise_mountains.get_noise_1d(x)) * mountain_amplifier
-	var erosion : float= abs(noise_erosion.get_noise_1d(x)) * erosion_amplifier
-	return base + mountain - erosion
+	var basic_amp: float
+	var mountain_amp: float
+	var erosion_amp: float
+	
+	#przejścia między biomami
+	if biome_value < mountain_start:
+		var blend := smooth_value(biome_value * 2.0)
+		
+		basic_amp = lerpf(plains_basic, hills_basic, blend)
+		mountain_amp = lerpf(plains_mountains, hills_mountains, blend)
+		erosion_amp = lerpf(plains_erosion, hills_erosion, blend)
+	else:
+		var blend := smooth_value((biome_value - mountain_start) / (1.0 - mountain_start))
+		
+		basic_amp = lerpf(hills_basic, mtn_basic, blend)
+		mountain_amp = lerpf(hills_mountains, mtn_mountains, blend)
+		erosion_amp = lerpf(hills_erosion, mtn_erosion, blend)
+		
+	var base := noise_basic.get_noise_1d(x) * basic_amp
+	var mountain : float = abs(noise_mountains.get_noise_1d(x)) * mountain_amp
+	var erosion : float= abs(noise_erosion.get_noise_1d(x)) * erosion_amp
+	#return  - base + mountain - erosion
+	return mountain - base - erosion
 
 
 func get_surface_y(world_x: float) -> float:
