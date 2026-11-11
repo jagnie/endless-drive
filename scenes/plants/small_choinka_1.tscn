@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bscpatw1iuphp"]
+
+[ext_resource type="Texture2D" uid="uid://dot6h5lgik1b7" path="res://assets/world/smallchoinka1.png" id="1_351l2"]
+
+[node name="SmallChoinka1" type="Sprite2D" unique_id=1059661939]
+texture = ExtResource("1_351l2")
+offset = Vector2(0, -28)

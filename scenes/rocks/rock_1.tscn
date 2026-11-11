@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dk846wa2ugmqg"]
+
+[ext_resource type="PhysicsMaterial" uid="uid://7hbjlg2eai5v" path="res://scenes/rocks/rock.tres" id="1_4kxr8"]
+[ext_resource type="Texture2D" uid="uid://bf35rejylvuvb" path="res://assets/world/rock1.png" id="1_i0op6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lnniq"]
+radius = 5.0
+height = 16.0
+
+[node name="Rock1" type="RigidBody2D" unique_id=1171013891]
+physics_material_override = ExtResource("1_4kxr8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1703114790]
+texture = ExtResource("1_i0op6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=511625064]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_lnniq")

@@ -1,0 +1,4 @@
+[gd_resource type="PhysicsMaterial" format=3 uid="uid://7hbjlg2eai5v"]
+
+[resource]
+rough = true

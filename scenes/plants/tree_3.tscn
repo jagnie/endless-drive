@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dyua5ujpx82se"]
+
+[ext_resource type="Texture2D" uid="uid://bt7etv37kv1av" path="res://assets/world/tree3.png" id="1_70e0k"]
+
+[node name="Tree3" type="Sprite2D" unique_id=1402450579]
+texture = ExtResource("1_70e0k")
+offset = Vector2(-11, -181)

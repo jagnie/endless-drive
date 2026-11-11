@@ -1,5 +1,7 @@
 extends Node2D
 
+signal seed_changed
+
 @export var chunk_scene: PackedScene
 @export var player: Node2D
 
@@ -21,6 +23,7 @@ var world_width: float:
 		return total_chunks * chunk_width
 
 func _ready() -> void:
+	self.z_index = 5
 	seed_input.text = str(world_seed)
 	seed_input.text_submitted.connect(_on_seed_submitted)
 	update_chunks()
@@ -35,6 +38,9 @@ func _on_seed_submitted(text: String) -> void:
 	chunks.clear()
 	# make new chunks
 	update_chunks()
+	$"../TreeManager".regenerate_plants()
+	$"../GrassManager".regenerate_plants()
+	seed_changed.emit()
 	seed_input.release_focus()
 
 

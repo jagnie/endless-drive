@@ -1,24 +1,44 @@
 [gd_scene format=3 uid="uid://bvtrgsrewdgnu"]
 
+[ext_resource type="Material" uid="uid://ds0kdymtuuiix" path="res://assets/shaders/plant_test.tres" id="1_62tve"]
 [ext_resource type="Script" uid="uid://b6v8rcyh6m6x1" path="res://scripts/plant_manager.gd" id="1_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://bu3pykrt2l4sq" path="res://scenes/plants/tree_1.tscn" id="2_emj6c"]
 [ext_resource type="PackedScene" uid="uid://dqgm1ww5ontlw" path="res://scenes/terrain_manager.tscn" id="2_kddj0"]
 [ext_resource type="PackedScene" uid="uid://b2xefofu1oew4" path="res://scenes/ball.tscn" id="3_kddj0"]
 [ext_resource type="PackedScene" uid="uid://cxa4hc555v0kn" path="res://scenes/plants/small_tree_1.tscn" id="3_mrac1"]
+[ext_resource type="PackedScene" uid="uid://dpffbo3i41sx6" path="res://scenes/plants/tree_2.tscn" id="4_2ilni"]
 [ext_resource type="PackedScene" uid="uid://bknbwq1htlg4k" path="res://scenes/plants/grass_1.tscn" id="4_2q4k0"]
 [ext_resource type="PackedScene" uid="uid://dvkiqkl11q1cs" path="res://scenes/player_mockup.tscn" id="4_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://b3gmsj5dehjgb" path="res://scenes/spider.tscn" id="4_q8s1k"]
+[ext_resource type="PackedScene" uid="uid://dyua5ujpx82se" path="res://scenes/plants/tree_3.tscn" id="5_d3jfy"]
 [ext_resource type="PackedScene" uid="uid://b0uwq8jf8xdmw" path="res://scenes/plants/grass_2.tscn" id="5_x1amm"]
+[ext_resource type="PackedScene" uid="uid://bm7w0kdib7rhk" path="res://scenes/plants/birch_1.tscn" id="6_d3jfy"]
+[ext_resource type="PackedScene" uid="uid://cbudfiiwe3gbi" path="res://scenes/plants/grass_3.tscn" id="7_fn4oh"]
+[ext_resource type="PackedScene" uid="uid://dxg5qe7420bg7" path="res://scenes/plants/small_tree_2.tscn" id="7_q6c7b"]
+[ext_resource type="PackedScene" uid="uid://t34k3j7lhvdi" path="res://scenes/plants/grass_4.tscn" id="8_j30dx"]
+[ext_resource type="PackedScene" uid="uid://cb7xkwirrqwj6" path="res://scenes/plants/choinka_1.tscn" id="8_wm6m6"]
+[ext_resource type="PackedScene" uid="uid://5enilob7wto3" path="res://scenes/plants/choinka_2.tscn" id="9_ocmmj"]
+[ext_resource type="PackedScene" uid="uid://bg38yoeu44yid" path="res://scenes/plants/cactus_1.tscn" id="10_vwj6b"]
+[ext_resource type="PackedScene" uid="uid://dk846wa2ugmqg" path="res://scenes/rocks/rock_1.tscn" id="10_x1amm"]
+[ext_resource type="PackedScene" uid="uid://c7hk4lgum3kbu" path="res://scenes/rocks/rock_2.tscn" id="11_2bfhc"]
+[ext_resource type="PackedScene" uid="uid://bkbqdx8sbuad2" path="res://scenes/plants/small_cactus_1.tscn" id="11_62tve"]
+[ext_resource type="PackedScene" uid="uid://dkoqdk0l5sjk5" path="res://scenes/rocks/rock_3.tscn" id="12_osidk"]
+[ext_resource type="PackedScene" uid="uid://cni76kxckcqgq" path="res://scenes/rocks/rock_4.tscn" id="13_rlvb3"]
 
 [node name="Playground" type="Node2D" unique_id=809575267]
 
 [node name="TreeManager" type="Node2D" parent="." unique_id=143381576 node_paths=PackedStringArray("terrain_manager")]
+material = ExtResource("1_62tve")
 script = ExtResource("1_mm0a5")
 terrain_manager = NodePath("../TerrainManager")
-plant_scene = Array[PackedScene]([ExtResource("2_emj6c"), ExtResource("3_mrac1")])
+plant_scene = Array[PackedScene]([ExtResource("2_emj6c"), ExtResource("3_mrac1"), ExtResource("4_2ilni"), ExtResource("5_d3jfy"), ExtResource("6_d3jfy"), ExtResource("7_q6c7b"), ExtResource("8_wm6m6"), ExtResource("9_ocmmj"), ExtResource("10_vwj6b"), ExtResource("11_62tve")])
+palette_material = ExtResource("1_62tve")
 spacing = 300.0
 random_offset = 100.0
 seed_offset = 300
+color_1 = Color(0.40160212, 0.11186863, 0.0893052, 1)
+color_2 = Color(0.58527, 0.61386836, 0.21184593, 1)
+color_3 = Color(0.9917515, 0.8621241, 0.7920166, 1)
 
 [node name="Balls" type="Node2D" parent="." unique_id=551109711]
 
@@ -35,10 +55,14 @@ position = Vector2(168.00002, -123)
 z_index = 2
 script = ExtResource("1_mm0a5")
 terrain_manager = NodePath("../TerrainManager")
-plant_scene = Array[PackedScene]([ExtResource("4_2q4k0"), ExtResource("5_x1amm")])
+plant_scene = Array[PackedScene]([ExtResource("4_2q4k0"), ExtResource("5_x1amm"), ExtResource("7_fn4oh"), ExtResource("8_j30dx")])
+palette_material = ExtResource("1_62tve")
 spacing = 20.0
 random_offset = 20.0
 flip_chance = 0.6
+color_1 = Color(0.102600105, 0.15686136, 0.051377527, 1)
+color_2 = Color(0.53079206, 0.4963082, 0.1009819, 1)
+color_3 = Color(0.9924523, 0.9139773, 0.71833014, 1)
 
 [node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player") instance=ExtResource("2_kddj0")]
 player = NodePath("../PlayerMockup")
@@ -58,3 +82,18 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(680, -263)
 
 [node name="PlayerMockup" parent="." unique_id=508358368 instance=ExtResource("4_mm0a5")]
+
+[node name="Rocks" type="Node2D" parent="." unique_id=1455059819]
+
+[node name="Rock1" parent="Rocks" unique_id=1171013891 instance=ExtResource("10_x1amm")]
+position = Vector2(468, -94)
+
+[node name="Rock2" parent="Rocks" unique_id=1598424085 instance=ExtResource("11_2bfhc")]
+position = Vector2(408, -171)
+
+[node name="Rock3" parent="Rocks" unique_id=1814780216 instance=ExtResource("12_osidk")]
+position = Vector2(445, -183)
+rotation = -0.3561165
+
+[node name="Rock4" parent="Rocks" unique_id=2011641180 instance=ExtResource("13_rlvb3")]
+position = Vector2(512, -241)
