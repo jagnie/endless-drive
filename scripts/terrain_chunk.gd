@@ -16,35 +16,24 @@ extends Node2D
 @export_group("biome noise")
 @export var biome_frequency := 0.0003
 
-@export_group("plains")
-@export var plains_big := 15.0
-@export var plains_medium := 5.0
-@export var plains_small := 2.0
-@export var fine_frequency := 0.02
-
-@export_group("hills")
-@export var hills_big := 70.0
-@export var hills_medium := 20.0
-@export var hills_small := 5.0
-@export var medium_frequency := 0.006
-
-@export_group("mountains")
-@export var mountains_big := 150.0
-@export var mountains_medium := 45.0
-@export var mountains_small := 12.0
-@export var large_frequency := 0.0015
-
+@export_group("noise parameters")
+@export var basic_amplifier : int = 100
+@export var mountain_amplifier : int = 1000
+@export var erosion_amplifier : int = 50
+@export var basic_frequency := 0.02
+@export var mountains_frequency := 0.003
+@export var erosion_frequency := 0.005
 
 @export_group("appearance")
 @export var ground_color: Color = Color.BLACK
 
 @onready var collision_shape : CollisionPolygon2D = $StaticBody2D/CollisionPolygon2D
 
-# noises for the 3 types
-var large_noise := FastNoiseLite.new()
-var medium_noise := FastNoiseLite.new()
-var fine_noise := FastNoiseLite.new()
+# noise
 var biome_noise := FastNoiseLite.new()
+var noise_basic := FastNoiseLite.new()
+var noise_mountains := FastNoiseLite.new()
+var noise_erosion := FastNoiseLite.new()
 
 # "vertices" of the surface
 var surface_points : PackedVector2Array = []
@@ -56,25 +45,21 @@ func _ready() -> void:
 
 func configure_noise() -> void:
 	biome_noise.seed = world_seed + 9876
-	biome_noise.frequency = biome_frequency
+	biome_noise.frequency = biome_frequency/sample_spacing
 	biome_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	
-	large_noise.seed = world_seed
-	large_noise.frequency = large_frequency
-	large_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise_basic.seed = world_seed
+	noise_basic.frequency = basic_frequency/sample_spacing
+	noise_basic.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	
-	medium_noise.seed = world_seed + 2137
-	medium_noise.frequency = medium_frequency
-	medium_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise_mountains.seed = world_seed * 2 + 1
+	noise_mountains.frequency = mountains_frequency/sample_spacing
+	noise_mountains.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	
-	fine_noise.seed = world_seed + 1234
-	fine_noise.frequency = fine_frequency
-	fine_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise_erosion.seed = world_seed + 2
+	noise_erosion.frequency = erosion_frequency
+	noise_erosion.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 
-
-func smooth_value(val: float) -> float:
-	var t := clampf(val, 0.0, 1.0)
-	return t*t*(3.0 - 2*t)
 
 
 func get_biome(world_x : float) -> String:
@@ -90,33 +75,10 @@ func get_biome(world_x : float) -> String:
 func get_height(x : float) -> float:
 	var biome_value := (biome_noise.get_noise_1d(x) + 1.0) * 0.5
 	
-	var big_amp: float
-	var medium_amp : float
-	var small_amp: float
-	
-	#blending between biomes:
-	#plains & hills
-	if biome_value < 0.5:
-		var blend := smooth_value(biome_value * 2)
-		big_amp = lerpf(plains_big, hills_big, blend)
-		medium_amp = lerpf(plains_medium, hills_medium, blend)
-		small_amp = lerpf(plains_small, hills_small, blend)
-	#hills & mountains
-	else:
-		var blend := smooth_value((biome_value - 0.5) * 2)
-		big_amp = lerpf(hills_big, mountains_big, blend)
-		medium_amp = lerpf(hills_medium, mountains_medium, blend)
-		small_amp = lerpf(hills_small, mountains_small, blend)
-	
-	var big := large_noise.get_noise_1d(x) * big_amp
-	var medium := medium_noise.get_noise_1d(x) * medium_amp
-	var small := fine_noise.get_noise_1d(x) * small_amp
-	return big + medium + small
-	#var large := large_noise.get_noise_1d(x) * large_amplitude
-	#var medium := medium_noise.get_noise_1d(x) * medium_amplitude
-	#var fine := fine_noise.get_noise_1d(x) * fine_amplitude
-	#
-	#return large + medium + fine
+	var base := noise_basic.get_noise_1d(x) * basic_amplifier
+	var mountain : float = abs(noise_mountains.get_noise_1d(x)) * mountain_amplifier
+	var erosion : float= abs(noise_erosion.get_noise_1d(x)) * erosion_amplifier
+	return base + mountain - erosion
 
 
 func get_surface_y(world_x: float) -> float:
