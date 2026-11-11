@@ -3,7 +3,6 @@ extends Node2D
 @export_group("terrain")
 @export var terrain_width := 1400.0 #pixels!
 @export var ground_y := 420.0
-@export var terrain_height := 100.0
 @export var sample_spacing := 12.0
 @export var world_offset := 0.0 #offset for chunks
 @export var terrain_depth := 2000.0
@@ -14,22 +13,30 @@ extends Node2D
 		world_seed = value
 		rebuild_terrain()
 
-@export_group("large hills")
-@export var large_amplitude := 80.0
-@export var large_frequency := 0.0015
+@export_group("biome noise")
+@export var biome_frequency := 0.0003
 
-@export_group("medium hills")
-@export var medium_amplitude := 25.0
+@export_group("plains")
+@export var plains_big := 15.0
+@export var plains_medium := 5.0
+@export var plains_small := 2.0
+@export var fine_frequency := 0.02
+
+@export_group("hills")
+@export var hills_big := 70.0
+@export var hills_medium := 20.0
+@export var hills_small := 5.0
 @export var medium_frequency := 0.006
 
-@export_group("fine details")
-@export var fine_amplitude := 6.0
-@export var fine_frequency := 0.02
+@export_group("mountains")
+@export var mountains_big := 150.0
+@export var mountains_medium := 45.0
+@export var mountains_small := 12.0
+@export var large_frequency := 0.0015
+
 
 @export_group("appearance")
 @export var ground_color: Color = Color.BLACK
-@export var outline_color : Color = Color.WHITE
-@export var outline_width: float = 3.0
 
 @onready var collision_shape : CollisionPolygon2D = $StaticBody2D/CollisionPolygon2D
 
@@ -37,6 +44,7 @@ extends Node2D
 var large_noise := FastNoiseLite.new()
 var medium_noise := FastNoiseLite.new()
 var fine_noise := FastNoiseLite.new()
+var biome_noise := FastNoiseLite.new()
 
 # "vertices" of the surface
 var surface_points : PackedVector2Array = []
@@ -47,6 +55,10 @@ func _ready() -> void:
 
 
 func configure_noise() -> void:
+	biome_noise.seed = world_seed + 9876
+	biome_noise.frequency = biome_frequency
+	biome_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	
 	large_noise.seed = world_seed
 	large_noise.frequency = large_frequency
 	large_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
@@ -60,12 +72,51 @@ func configure_noise() -> void:
 	fine_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 
 
+func smooth_value(val: float) -> float:
+	var t := clampf(val, 0.0, 1.0)
+	return t*t*(3.0 - 2*t)
+
+
+func get_biome(world_x : float) -> String:
+	var biome_value := (biome_noise.get_noise_1d(world_x) + 1.0) * 0.5
+	if biome_value < 0.5:
+		return "plains"
+	elif biome_value > 0.75:
+		return "mountains" 
+	else:
+		return "hills"
+
+
 func get_height(x : float) -> float:
-	var large := large_noise.get_noise_1d(x) * large_amplitude
-	var medium := medium_noise.get_noise_1d(x) * medium_amplitude
-	var fine := fine_noise.get_noise_1d(x) * fine_amplitude
+	var biome_value := (biome_noise.get_noise_1d(x) + 1.0) * 0.5
 	
-	return large + medium + fine
+	var big_amp: float
+	var medium_amp : float
+	var small_amp: float
+	
+	#blending between biomes:
+	#plains & hills
+	if biome_value < 0.5:
+		var blend := smooth_value(biome_value * 2)
+		big_amp = lerpf(plains_big, hills_big, blend)
+		medium_amp = lerpf(plains_medium, hills_medium, blend)
+		small_amp = lerpf(plains_small, hills_small, blend)
+	#hills & mountains
+	else:
+		var blend := smooth_value((biome_value - 0.5) * 2)
+		big_amp = lerpf(hills_big, mountains_big, blend)
+		medium_amp = lerpf(hills_medium, mountains_medium, blend)
+		small_amp = lerpf(hills_small, mountains_small, blend)
+	
+	var big := large_noise.get_noise_1d(x) * big_amp
+	var medium := medium_noise.get_noise_1d(x) * medium_amp
+	var small := fine_noise.get_noise_1d(x) * small_amp
+	return big + medium + small
+	#var large := large_noise.get_noise_1d(x) * large_amplitude
+	#var medium := medium_noise.get_noise_1d(x) * medium_amplitude
+	#var fine := fine_noise.get_noise_1d(x) * fine_amplitude
+	#
+	#return large + medium + fine
 
 
 func get_surface_y(world_x: float) -> float:

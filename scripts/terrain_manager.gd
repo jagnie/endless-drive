@@ -14,7 +14,9 @@ signal seed_changed
 @export var world_seed := 12345
 
 #seed input spot
-@onready var seed_input : LineEdit = $"../CanvasLayer/SeedInput"
+@onready var seed_input : LineEdit = $"../CanvasLayer/HBoxContainer/SeedInput"
+#biome label
+@onready var biome_label: Label = $"../CanvasLayer/HBoxContainer/BiomeLabel"
 
 var chunks: Dictionary = {}
 
@@ -44,10 +46,20 @@ func _on_seed_submitted(text: String) -> void:
 	seed_input.release_focus()
 
 
+func update_biome_label() -> void:
+	var player_x := player.global_position.x
+	var chunk_idx := int(floor(player_x/chunk_width))
+	if chunks.has(chunk_idx):
+		var terrain_chunk = chunks[chunk_idx]
+		var biome : String = terrain_chunk.get_biome(player_x)
+		biome_label.text = biome
+
+
 func _process(_delta: float) -> void:
 	if player == null or chunk_scene == null:
 		return
 	update_chunks()
+	update_biome_label()
 
 
 func update_chunks() -> void:

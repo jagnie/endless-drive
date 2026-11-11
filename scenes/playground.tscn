@@ -69,14 +69,19 @@ player = NodePath("../PlayerMockup")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=801972283]
 
-[node name="SeedInput" type="LineEdit" parent="CanvasLayer" unique_id=574382427]
-offset_left = 9.0
-offset_top = 8.0
-offset_right = 128.0
-offset_bottom = 39.0
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1367583752]
+offset_right = 208.0
+offset_bottom = 33.0
+
+[node name="SeedInput" type="LineEdit" parent="CanvasLayer/HBoxContainer" unique_id=574382427]
+layout_mode = 2
 placeholder_text = "world seed"
 max_length = 10
 metadata/_edit_use_anchors_ = true
+
+[node name="BiomeLabel" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=689052539]
+layout_mode = 2
+text = "biome"
 
 [node name="Spider" parent="." unique_id=425102321 instance=ExtResource("4_q8s1k")]
 position = Vector2(680, -263)
