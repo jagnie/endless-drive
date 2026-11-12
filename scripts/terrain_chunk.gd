@@ -13,7 +13,8 @@ extends Node2D
 		world_seed = value
 		rebuild_terrain()
 
-@export_group("biome noise")
+#og "biome" is really just the elevation, to be paired with moisture
+@export_group("elevation noise")
 @export var biome_frequency := 0.005
 @export_range(0.5, 1.0) var mountain_start := 0.6
 
@@ -21,6 +22,11 @@ extends Node2D
 @export var basic_frequency := 0.02
 @export var mountains_frequency := 0.005
 @export var erosion_frequency := 0.005
+
+@export_group("moisture")
+@export var moisture_frequency := 0.002
+@export_range(0.0, 1.0) var dry_threshold := 0.35
+@export_range(0.0, 1.0) var wet_threshold := 0.65
 
 #AMPLIFIERS FOR DIFFERENT "BIOMES"
 @export_group("plains")
@@ -48,6 +54,7 @@ var biome_noise := FastNoiseLite.new()
 var noise_basic := FastNoiseLite.new()
 var noise_mountains := FastNoiseLite.new()
 var noise_erosion := FastNoiseLite.new()
+var moisture_noise := FastNoiseLite.new()
 
 # "vertices" of the surface
 var surface_points : PackedVector2Array = []
@@ -61,6 +68,10 @@ func configure_noise() -> void:
 	biome_noise.seed = world_seed + 9876
 	biome_noise.frequency = biome_frequency/sample_spacing
 	biome_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	
+	moisture_noise.seed = world_seed + 1234
+	moisture_noise.frequency = moisture_frequency/sample_spacing
+	moisture_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	
 	noise_basic.seed = world_seed
 	noise_basic.frequency = basic_frequency/sample_spacing
@@ -91,6 +102,21 @@ func get_biome(world_x : float) -> String:
 		return "hills" 
 	else:
 		return "mountains"
+
+
+func get_moisture(world_x: float) -> float:
+	return (moisture_noise.get_noise_1d(world_x) + 1.0) * 0.5
+
+
+func moisture_type(world_x: float) -> String:
+	var moist := get_moisture(world_x)
+	
+	if moist < dry_threshold:
+		return "dry"
+	elif moist < wet_threshold:
+		return "temperate"
+	else:
+		return "wet"
 
 
 func get_height(x : float) -> float:

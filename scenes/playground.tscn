@@ -84,6 +84,11 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 text = "biome"
 
+[node name="MoistureLabel" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=312283166]
+layout_mode = 2
+text = "moisture
+"
+
 [node name="Spider" parent="." unique_id=425102321 instance=ExtResource("4_q8s1k")]
 position = Vector2(680, -263)
 

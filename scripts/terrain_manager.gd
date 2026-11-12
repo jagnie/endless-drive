@@ -17,6 +17,7 @@ signal seed_changed
 @onready var seed_input : LineEdit = $"../CanvasLayer/HBoxContainer/SeedInput"
 #biome label
 @onready var biome_label: Label = $"../CanvasLayer/HBoxContainer/BiomeLabel"
+@onready var moist_label: Label = $"../CanvasLayer/HBoxContainer/MoistureLabel"
 
 var chunks: Dictionary = {}
 
@@ -52,7 +53,9 @@ func update_biome_label() -> void:
 	if chunks.has(chunk_idx):
 		var terrain_chunk = chunks[chunk_idx]
 		var biome : String = terrain_chunk.get_biome(player_x)
+		var moist : String = terrain_chunk.moisture_type(player_x)
 		biome_label.text = biome
+		moist_label.text = moist
 
 
 func _process(_delta: float) -> void:
