@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PlantSet" format=3 uid="uid://bobin32hok50s"]
+
+[ext_resource type="PackedScene" uid="uid://bu3pykrt2l4sq" path="res://scenes/plants/tree_1.tscn" id="1_g2kc3"]
+[ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_j0g5x"]
+[ext_resource type="PackedScene" uid="uid://dpffbo3i41sx6" path="res://scenes/plants/tree_2.tscn" id="2_c7lln"]
+[ext_resource type="PackedScene" uid="uid://dyua5ujpx82se" path="res://scenes/plants/tree_3.tscn" id="3_a7y5x"]
+[ext_resource type="PackedScene" uid="uid://bm7w0kdib7rhk" path="res://scenes/plants/birch_1.tscn" id="4_wv5l6"]
+[ext_resource type="PackedScene" uid="uid://c8ohs26xwrtog" path="res://scenes/plants/small_birch_1.tscn" id="5_vu3oi"]
+[ext_resource type="PackedScene" uid="uid://cxa4hc555v0kn" path="res://scenes/plants/small_tree_1.tscn" id="6_aymam"]
+[ext_resource type="PackedScene" uid="uid://dxg5qe7420bg7" path="res://scenes/plants/small_tree_2.tscn" id="7_5hb8j"]
+
+[resource]
+script = ExtResource("1_j0g5x")
+plant_scenes = Array[PackedScene]([ExtResource("1_g2kc3"), ExtResource("2_c7lln"), ExtResource("3_a7y5x"), ExtResource("4_wv5l6"), ExtResource("5_vu3oi"), ExtResource("6_aymam"), ExtResource("7_5hb8j")])
+allowed_moisture = Array[StringName]([&"temperate", &"wet"])
+terrain_density = {
+"hills": 0.5,
+"mountains": 0.7,
+"plains": 0.3
+}
+moisture_density = {
+"dry": 0.0,
+"temperate": 1.0,
+"wet": 1.5
+}
+metadata/_custom_type_script = "uid://dw8mfby16vqfn"

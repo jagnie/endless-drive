@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PlantSet" format=3 uid="uid://2n1cyx0dno03"]
+
+[ext_resource type="PackedScene" uid="uid://bknbwq1htlg4k" path="res://scenes/plants/grass_1.tscn" id="1_47026"]
+[ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_gxctr"]
+[ext_resource type="PackedScene" uid="uid://b0uwq8jf8xdmw" path="res://scenes/plants/grass_2.tscn" id="2_sugfb"]
+[ext_resource type="PackedScene" uid="uid://cbudfiiwe3gbi" path="res://scenes/plants/grass_3.tscn" id="3_ky6kg"]
+[ext_resource type="PackedScene" uid="uid://t34k3j7lhvdi" path="res://scenes/plants/grass_4.tscn" id="4_a6t6s"]
+
+[resource]
+script = ExtResource("1_gxctr")
+plant_scenes = Array[PackedScene]([ExtResource("1_47026"), ExtResource("2_sugfb"), ExtResource("3_ky6kg"), ExtResource("4_a6t6s")])
+allowed_moisture = Array[StringName]([&"temperate", &"wet"])
+terrain_density = {
+"hills": 0.8,
+"mountains": 0.3,
+"plains": 2.0
+}
+moisture_density = {
+"dry": 1.0,
+"temperate": 2.0,
+"wet": 0.6
+}
+spacing = 30.0
+metadata/_custom_type_script = "uid://dw8mfby16vqfn"

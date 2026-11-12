@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlantFamily" format=3 uid="uid://d2gq75wuauswd"]
+
+[ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_ogntv"]
+[ext_resource type="Resource" uid="uid://2n1cyx0dno03" path="res://resources/plains_grasses.tres" id="2_ax751"]
+[ext_resource type="Script" uid="uid://dvfly3sc82hla" path="res://scripts/plant_family.gd" id="2_nlv4y"]
+
+[resource]
+script = ExtResource("2_nlv4y")
+plant_sets = Array[ExtResource("1_ogntv")]([ExtResource("2_ax751")])
+metadata/_custom_type_script = "uid://dvfly3sc82hla"

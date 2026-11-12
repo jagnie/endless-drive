@@ -1,9 +1,10 @@
 extends Node2D
 
 @export var terrain_manager: Node2D
-@export var plant_scene: Array[PackedScene]
 
 @export var palette_material: ShaderMaterial
+
+@export var plants: PlantFamily
 
 @export_group("spawning")
 @export var spacing := 200.0
@@ -60,7 +61,7 @@ func update_plants() -> void:
 
 
 func create_plant_chunk(chunk_idx: int) -> void:
-	if plant_scene.is_empty():
+	if plants == null or plants.plant_sets.is_empty():
 		return
 	var terrain_chunk = terrain_manager.chunks[chunk_idx]
 	var container := Node2D.new()
@@ -69,23 +70,37 @@ func create_plant_chunk(chunk_idx: int) -> void:
 	add_child(container)
 	#new random sqeuence for every chunk
 	var rng := RandomNumberGenerator.new()
-	rng.seed = terrain_manager.world_seed + chunk_idx * 123 + seed_offset
-	var x := rng.randf_range(0.0, spacing)
-	while x < terrain_manager.chunk_width:
-		var world_x := chunk_offset + x
-		var surface_y : float = terrain_chunk.get_surface_y(world_x)
-		var scene_index := rng.randi_range(0, plant_scene.size() -1)
-		var plant = plant_scene[scene_index].instantiate()
-		if palette_material:
-			plant.material = palette_material
-		plant.position = Vector2(x, surface_y)
+	rng.seed = terrain_manager.world_seed + chunk_idx * 123
+	
+	for plant_set in plants.plant_sets:
+		if plant_set.plant_scenes.is_empty():
+			continue
 		
-		#losowy flip sprite'a
-		if rng.randf() < flip_chance:
-			plant.scale.x *= -1
-		container.add_child(plant)
-		
-		x += spacing + rng.randf_range(-random_offset, + random_offset)
+		var x := rng.randf_range(0.0, plant_set.spacing)
+		while x < terrain_manager.chunk_width:
+			var world_x := chunk_offset + x
+			var terrain_type: String = terrain_chunk.get_biome(world_x)
+			var moisture_type: String = terrain_chunk.moisture_type(world_x)
+			var density := plant_set.get_density(terrain_type, moisture_type)
+			
+			if density > 0.0 and rng.randf() < minf(density, 1.0):
+				var surface_y: float = terrain_chunk.get_surface_y(world_x)
+				
+				var scene_idx := rng.randi_range(0, plant_set.plant_scenes.size() - 1)
+				var plant = plant_set.plant_scenes[scene_idx].instantiate()
+				
+				if palette_material:
+					plant.material = palette_material
+				plant.position = Vector2(x, surface_y)
+				
+				if rng.randf() < plant_set.flip_chance:
+					plant.scale.x *= -1
+				container.add_child(plant)
+			var actual_spacing := plant_set.spacing / maxf(density, 0.001)
+			if density <= 0.0:
+				actual_spacing = plant_set.spacing
+			x += maxf(1.0, actual_spacing + rng.randf_range(-plant_set.random_offset, plant_set.random_offset))
+	
 	plant_chunks[chunk_idx] = container
 
 
