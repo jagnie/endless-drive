@@ -13,10 +13,20 @@ extends Node2D
 @export var seed_offset := 100
 @export_range(0.0, 1.0) var flip_chance := 0.4
 
-@export_group("colors")
-@export var color_1: Color
-@export var color_2: Color
-@export var color_3: Color 
+@export_group("day colors")
+@export var day_color_1: Color
+@export var day_color_2: Color
+@export var day_color_3: Color 
+
+@export_group("transition colors")
+@export var mid_color_1: Color
+@export var mid_color_2: Color
+@export var mid_color_3: Color
+
+@export_group("night colors")
+@export var night_color_1: Color
+@export var night_color_2: Color
+@export var night_color_3: Color 
 
 @export_group("color modulation")
 @export_range(0.0, 1.0) var mod_min := 0.7
@@ -28,7 +38,9 @@ var plant_chunks: Dictionary = {}
 func _ready() -> void:
 	if palette_material:
 		palette_material = palette_material.duplicate(true) as ShaderMaterial
-	update_palette(color_1, color_2, color_3)
+	update_palette(day_color_1, day_color_2, day_color_3, "palette")
+	update_palette(mid_color_1, mid_color_2, mid_color_3, "transition_palette")
+	update_palette(night_color_1, night_color_2, night_color_3, "night_palette")
 	
 	terrain_manager.seed_changed.connect(update_plants)
 	sunlight_manager.time_changed.connect(update_daylight)
@@ -36,10 +48,10 @@ func _ready() -> void:
 
 func update_daylight(val: float) -> void:
 	if palette_material:
-		palette_material.set_shader_parameter("daylight", val)
+		palette_material.set_shader_parameter("time_of_day", val)
 
 
-func update_palette(c1: Color, c2: Color, c3: Color) -> void:
+func update_palette(c1: Color, c2: Color, c3: Color, param_name: String) -> void:
 	var gradient = Gradient.new()
 	gradient.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
 	gradient.colors = PackedColorArray([c1, c2, c3])
@@ -49,7 +61,7 @@ func update_palette(c1: Color, c2: Color, c3: Color) -> void:
 	gradient_texture.width = 256
 	#var mat := material as ShaderMaterial
 	if palette_material:
-		palette_material.set_shader_parameter("palette", gradient_texture)
+		palette_material.set_shader_parameter(param_name, gradient_texture)
 
 
 

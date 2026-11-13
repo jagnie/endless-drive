@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bvtrgsrewdgnu"]
 
+[ext_resource type="Shader" uid="uid://crhix8rqmruv0" path="res://assets/shaders/sky.gdshader" id="1_2ilni"]
 [ext_resource type="Material" uid="uid://ds0kdymtuuiix" path="res://assets/shaders/plant_test.tres" id="1_62tve"]
+[ext_resource type="Script" uid="uid://b2jjsnvdpbuim" path="res://scripts/sky.gd" id="1_j30dx"]
 [ext_resource type="PackedScene" uid="uid://cne8lmeuo0cry" path="res://scenes/sunlight_manager.tscn" id="1_k63md"]
 [ext_resource type="Script" uid="uid://b6v8rcyh6m6x1" path="res://scripts/plant_manager.gd" id="1_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://dqgm1ww5ontlw" path="res://scenes/terrain_manager.tscn" id="2_kddj0"]
@@ -9,13 +11,39 @@
 [ext_resource type="PackedScene" uid="uid://b3gmsj5dehjgb" path="res://scenes/spider.tscn" id="4_q8s1k"]
 [ext_resource type="Resource" uid="uid://bl75ek8tqqnpn" path="res://resources/families/shrubs.tres" id="4_rlvb3"]
 [ext_resource type="Resource" uid="uid://d2gq75wuauswd" path="res://resources/families/grasses.tres" id="5_osidk"]
+[ext_resource type="Script" uid="uid://dw8oq0yhyiwoc" path="res://scripts/time_label.gd" id="9_fn4oh"]
 [ext_resource type="PackedScene" uid="uid://dk846wa2ugmqg" path="res://scenes/rocks/rock_1.tscn" id="10_x1amm"]
 [ext_resource type="PackedScene" uid="uid://c7hk4lgum3kbu" path="res://scenes/rocks/rock_2.tscn" id="11_2bfhc"]
 [ext_resource type="PackedScene" uid="uid://dkoqdk0l5sjk5" path="res://scenes/rocks/rock_3.tscn" id="12_osidk"]
 [ext_resource type="Resource" uid="uid://dq2751or0qmi8" path="res://resources/families/trees.tres" id="13_rdeg0"]
 [ext_resource type="PackedScene" uid="uid://cni76kxckcqgq" path="res://scenes/rocks/rock_4.tscn" id="13_rlvb3"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j30dx"]
+shader = ExtResource("1_2ilni")
+shader_parameter/time_of_day = 0.5
+shader_parameter/night_top = Color(0.060195617, 0.12310863, 0.15805379, 1)
+shader_parameter/night_horizon = Color(0.26865676, 0.3583886, 0.38672408, 1)
+shader_parameter/mid_top = Color(0.4421421, 0.26530194, 0.45345825, 1)
+shader_parameter/mid_horizon = Color(0.9540089, 0.7099158, 0.52497786, 1)
+shader_parameter/day_top = Color(0.7300637, 0.90515435, 0.9037041, 1)
+shader_parameter/day_horizon = Color(0.9002275, 0.95949656, 0.98372537, 1)
+
 [node name="Playground" type="Node2D" unique_id=809575267]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=824276808]
+layer = -2
+
+[node name="Sky" type="ColorRect" parent="CanvasLayer2" unique_id=2060640809 node_paths=PackedStringArray("sunlight_manager")]
+material = SubResource("ShaderMaterial_j30dx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_j30dx")
+sunlight_manager = NodePath("../../SunlightManager")
 
 [node name="SunlightManager" parent="." unique_id=1089063742 instance=ExtResource("1_k63md")]
 
@@ -29,9 +57,15 @@ sunlight_manager = NodePath("../SunlightManager")
 spacing = 300.0
 random_offset = 100.0
 seed_offset = 300
-color_1 = Color(0.40160212, 0.11186863, 0.0893052, 1)
-color_2 = Color(0.58527, 0.61386836, 0.21184593, 1)
-color_3 = Color(0.9917515, 0.8621241, 0.7920166, 1)
+day_color_1 = Color(0.4323539, 0.23149866, 0.16333196, 1)
+day_color_2 = Color(0.6251468, 0.61103797, 0.27099097, 1)
+day_color_3 = Color(0.96445423, 0.9156362, 0.6000131, 1)
+mid_color_1 = Color(0.32229134, 0.13551575, 0.20063758, 1)
+mid_color_2 = Color(0.7541948, 0.39844862, 0.31007823, 1)
+mid_color_3 = Color(0.95605797, 0.71131295, 0.42926738, 1)
+night_color_1 = Color(0.118239336, 0.11646036, 0.17065898, 1)
+night_color_2 = Color(0.33570343, 0.44288006, 0.45423973, 1)
+night_color_3 = Color(0.55703676, 0.6563821, 0.64825004, 1)
 mod_min = 0.75
 
 [node name="ShrubManager" type="Node2D" parent="." unique_id=1414915129 node_paths=PackedStringArray("terrain_manager", "sunlight_manager")]
@@ -40,9 +74,16 @@ terrain_manager = NodePath("../TerrainManager")
 palette_material = ExtResource("1_62tve")
 plants = ExtResource("4_rlvb3")
 sunlight_manager = NodePath("../SunlightManager")
-color_1 = Color(0.24056417, 0.075080775, 0.022328649, 1)
-color_2 = Color(0.2971873, 0.34161687, 0.12632206, 1)
-color_3 = Color(0.86713445, 0.8440829, 0.29926825, 1)
+day_color_1 = Color(0.18824184, 0.15966186, 0.111871384, 1)
+day_color_2 = Color(0.28439057, 0.30340618, 0.1447955, 1)
+day_color_3 = Color(0.5431332, 0.6387603, 0.37173986, 1)
+mid_color_1 = Color(0.29631755, 0.087737285, 0.18008596, 1)
+mid_color_2 = Color(0.68198144, 0.34398305, 0.29562458, 1)
+mid_color_3 = Color(0.8172357, 0.5793658, 0.40452558, 1)
+night_color_1 = Color(0.17153803, 0.16777802, 0.27882433, 1)
+night_color_2 = Color(0.49731332, 0.5778784, 0.63103986, 1)
+night_color_3 = Color(0.56842065, 0.6064583, 0.63253367, 1)
+mod_max = 1.145
 
 [node name="Balls" type="Node2D" parent="." unique_id=551109711]
 
@@ -65,13 +106,20 @@ sunlight_manager = NodePath("../SunlightManager")
 spacing = 20.0
 random_offset = 20.0
 flip_chance = 0.6
-color_1 = Color(0.18674505, 0.27102923, 0.10858122, 1)
-color_2 = Color(0.53079206, 0.4963082, 0.1009819, 1)
-color_3 = Color(0.8731846, 0.9642213, 0.6700265, 1)
+day_color_1 = Color(0.2685255, 0.30346107, 0.16414446, 1)
+day_color_2 = Color(0.4634719, 0.54148877, 0.26408052, 1)
+day_color_3 = Color(0.8381216, 0.8644691, 0.7029075, 1)
+mid_color_1 = Color(0.35986018, 0.1447038, 0.23688847, 1)
+mid_color_2 = Color(0.7010127, 0.37899262, 0.31668338, 1)
+mid_color_3 = Color(0.75397766, 0.5900289, 0.48636007, 1)
+night_color_1 = Color(0.07359926, 0.15909952, 0.19577691, 1)
+night_color_2 = Color(0.32484502, 0.45248002, 0.4687695, 1)
+night_color_3 = Color(0.47029805, 0.60524744, 0.5636083, 1)
 mod_max = 1.2
 
-[node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player") instance=ExtResource("2_kddj0")]
+[node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player", "sunlight_manager") instance=ExtResource("2_kddj0")]
 player = NodePath("../PlayerMockup")
+sunlight_manager = NodePath("../SunlightManager")
 total_chunks = 50
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=801972283]
@@ -85,6 +133,12 @@ layout_mode = 2
 placeholder_text = "world seed"
 max_length = 10
 metadata/_edit_use_anchors_ = true
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1958256058 node_paths=PackedStringArray("sunlight_manager")]
+layout_mode = 2
+text = "time"
+script = ExtResource("9_fn4oh")
+sunlight_manager = NodePath("../../../SunlightManager")
 
 [node name="BiomeLabel" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=689052539]
 layout_mode = 2

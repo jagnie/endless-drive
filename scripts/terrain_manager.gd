@@ -4,6 +4,7 @@ signal seed_changed
 
 @export var chunk_scene: PackedScene
 @export var player: Node2D
+@export var sunlight_manager: Node
 
 @export_group("world params")
 @export var total_chunks: int = 20
@@ -29,7 +30,15 @@ func _ready() -> void:
 	self.z_index = 5
 	seed_input.text = str(world_seed)
 	seed_input.text_submitted.connect(_on_seed_submitted)
+	
+	if sunlight_manager:
+		sunlight_manager.time_changed.connect(update_chunk_colors)
 	update_chunks()
+
+
+func update_chunk_colors(time: float) -> void:
+	for chunk in chunks.values():
+		chunk.update_ground_color(time)
 
 
 func _on_seed_submitted(text: String) -> void:
@@ -97,3 +106,5 @@ func create_chunk(chunk_idx: int) -> void:
 	chunk.position = Vector2(offset, 0.0)
 	add_child(chunk)
 	chunks[chunk_idx] = chunk
+	if sunlight_manager:
+		chunk.update_ground_color(sunlight_manager.get_time_of_day())
