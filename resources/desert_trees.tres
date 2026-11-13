@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_ls2pf"]
 [ext_resource type="PackedScene" uid="uid://bg38yoeu44yid" path="res://scenes/plants/cactus_1.tscn" id="1_nw145"]
 [ext_resource type="PackedScene" uid="uid://bkbqdx8sbuad2" path="res://scenes/plants/small_cactus_1.tscn" id="2_tx8ce"]
+[ext_resource type="PackedScene" uid="uid://c4lnroud3aay8" path="res://scenes/plants/cactus_2.tscn" id="3_tx8ce"]
 
 [resource]
 script = ExtResource("1_ls2pf")
-plant_scenes = Array[PackedScene]([ExtResource("1_nw145"), ExtResource("2_tx8ce")])
+plant_scenes = Array[PackedScene]([ExtResource("1_nw145"), ExtResource("2_tx8ce"), ExtResource("3_tx8ce")])
 allowed_moisture = Array[StringName]([&"dry"])
 terrain_density = {
 "hills": 0.5,

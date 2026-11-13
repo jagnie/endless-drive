@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlantFamily" format=3 uid="uid://bl75ek8tqqnpn"]
+
+[ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_hixkq"]
+[ext_resource type="Script" uid="uid://dvfly3sc82hla" path="res://scripts/plant_family.gd" id="2_cmpmm"]
+[ext_resource type="Resource" uid="uid://betggm64nj0sr" path="res://resources/temp_shrubs.tres" id="2_pxpeg"]
+[ext_resource type="Resource" uid="uid://dmu2t8v5w0cc2" path="res://resources/dry_shrubs.tres" id="3_pxpeg"]
+
+[resource]
+script = ExtResource("2_cmpmm")
+plant_sets = Array[ExtResource("1_hixkq")]([ExtResource("2_pxpeg"), ExtResource("3_pxpeg")])
+metadata/_custom_type_script = "uid://dvfly3sc82hla"

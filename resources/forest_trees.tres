@@ -12,7 +12,7 @@
 [resource]
 script = ExtResource("1_j0g5x")
 plant_scenes = Array[PackedScene]([ExtResource("1_g2kc3"), ExtResource("2_c7lln"), ExtResource("3_a7y5x"), ExtResource("4_wv5l6"), ExtResource("5_vu3oi"), ExtResource("6_aymam"), ExtResource("7_5hb8j")])
-allowed_moisture = Array[StringName]([&"temperate", &"wet"])
+allowed_moisture = Array[StringName]([&"temperate"])
 terrain_density = {
 "hills": 0.5,
 "mountains": 0.7,
@@ -20,7 +20,7 @@ terrain_density = {
 }
 moisture_density = {
 "dry": 0.0,
-"temperate": 1.0,
-"wet": 1.5
+"temperate": 1.5,
+"wet": 0.3
 }
 metadata/_custom_type_script = "uid://dw8mfby16vqfn"

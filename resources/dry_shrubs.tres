@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PlantSet" format=3 uid="uid://dmu2t8v5w0cc2"]
+
+[ext_resource type="PackedScene" uid="uid://b0hio2nckxrl2" path="res://scenes/plants/desert_shrub_1.tscn" id="1_1avjg"]
+[ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_im4bb"]
+[ext_resource type="PackedScene" uid="uid://bpd6ai64xqitu" path="res://scenes/plants/desert_shrub_2.tscn" id="2_cab1y"]
+
+[resource]
+script = ExtResource("1_im4bb")
+plant_scenes = Array[PackedScene]([ExtResource("1_1avjg"), ExtResource("2_cab1y")])
+allowed_moisture = Array[StringName]([&"dry"])
+terrain_density = {
+"hills": 0.3,
+"mountains": 0.3,
+"plains": 0.2
+}
+metadata/_custom_type_script = "uid://dw8mfby16vqfn"

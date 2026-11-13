@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b0hio2nckxrl2"]
+
+[ext_resource type="Texture2D" uid="uid://up43yy6hij88" path="res://assets/world/desershrub1.png" id="1_o0fy0"]
+
+[node name="DesertShrub1" type="Sprite2D" unique_id=1601929863]
+texture = ExtResource("1_o0fy0")
+offset = Vector2(1, -50)

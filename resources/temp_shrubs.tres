@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PlantSet" format=3 uid="uid://betggm64nj0sr"]
+
+[ext_resource type="PackedScene" uid="uid://dm72ml3b7op3n" path="res://scenes/plants/fern_1.tscn" id="1_r5fde"]
+[ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_xjryr"]
+[ext_resource type="PackedScene" uid="uid://8wxgnpu34yqy" path="res://scenes/plants/fern_2.tscn" id="2_84ug8"]
+[ext_resource type="PackedScene" uid="uid://cpsg4k0g0qhtx" path="res://scenes/plants/shrub_1.tscn" id="3_xadev"]
+
+[resource]
+script = ExtResource("1_xjryr")
+plant_scenes = Array[PackedScene]([ExtResource("1_r5fde"), ExtResource("2_84ug8"), ExtResource("3_xadev")])
+allowed_moisture = Array[StringName]([&"temperate", &"wet"])
+terrain_density = {
+"hills": 0.4,
+"mountains": 0.4,
+"plains": 0.5
+}
+moisture_density = {
+"dry": 1.0,
+"temperate": 0.8,
+"wet": 0.5
+}
+spacing = 300.0
+metadata/_custom_type_script = "uid://dw8mfby16vqfn"

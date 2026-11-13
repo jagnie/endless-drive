@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PlantSet" format=3 uid="uid://c5gyll5nodxf7"]
+
+[ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_ci1cr"]
+[ext_resource type="PackedScene" uid="uid://de5eqi45pehbk" path="res://scenes/plants/tall_grass_1.tscn" id="1_ti5i3"]
+[ext_resource type="PackedScene" uid="uid://bhkiyyfjhfig4" path="res://scenes/plants/tall_grass_2.tscn" id="2_0fwb0"]
+
+[resource]
+script = ExtResource("1_ci1cr")
+plant_scenes = Array[PackedScene]([ExtResource("1_ti5i3"), ExtResource("2_0fwb0")])
+allowed_moisture = Array[StringName]([&"dry"])
+terrain_density = {
+"hills": 1.5,
+"mountains": 0.5,
+"plains": 0.4
+}
+spacing = 50.0
+random_offset = 30.0
+metadata/_custom_type_script = "uid://dw8mfby16vqfn"

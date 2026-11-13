@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4lnroud3aay8"]
+
+[ext_resource type="Texture2D" uid="uid://xb7nuydnmkmd" path="res://assets/world/cactus2.png" id="1_gfqw5"]
+
+[node name="Cactus2" type="Sprite2D" unique_id=830438103]
+texture = ExtResource("1_gfqw5")
+offset = Vector2(-2, -71)

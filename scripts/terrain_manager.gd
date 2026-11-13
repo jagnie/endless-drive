@@ -43,6 +43,7 @@ func _on_seed_submitted(text: String) -> void:
 	update_chunks()
 	$"../TreeManager".regenerate_plants()
 	$"../GrassManager".regenerate_plants()
+	$"../ShrubManager".regenerate_plants()
 	seed_changed.emit()
 	seed_input.release_focus()
 

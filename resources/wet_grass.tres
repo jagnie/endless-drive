@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PlantSet" format=3 uid="uid://cy7yalk3a0mcn"]
+
+[ext_resource type="Script" uid="uid://dw8mfby16vqfn" path="res://scripts/plant_set.gd" id="1_31pky"]
+[ext_resource type="PackedScene" uid="uid://uh1e8yb4w4hd" path="res://scenes/plants/mushroom1.tscn" id="1_x5xfg"]
+[ext_resource type="PackedScene" uid="uid://b5gyy46p8bd51" path="res://scenes/plants/mushroom_2.tscn" id="2_wayfq"]
+
+[resource]
+script = ExtResource("1_31pky")
+plant_scenes = Array[PackedScene]([ExtResource("1_x5xfg"), ExtResource("2_wayfq")])
+allowed_moisture = Array[StringName]([&"wet"])
+terrain_density = {
+"hills": 0.7,
+"mountains": 0.3,
+"plains": 0.5
+}
+moisture_density = {
+"dry": 1.0,
+"temperate": 1.0,
+"wet": 0.6
+}
+metadata/_custom_type_script = "uid://dw8mfby16vqfn"

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bhkiyyfjhfig4"]
+
+[ext_resource type="Texture2D" uid="uid://b1ihhuc6hmi1n" path="res://assets/world/tallgrass2.png" id="1_0tt84"]
+
+[node name="TallGrass2" type="Sprite2D" unique_id=470483851]
+texture = ExtResource("1_0tt84")
+offset = Vector2(7, -36)

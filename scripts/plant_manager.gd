@@ -15,7 +15,11 @@ extends Node2D
 @export_group("colors")
 @export var color_1: Color
 @export var color_2: Color
-@export var color_3: Color
+@export var color_3: Color 
+
+@export_group("color modulation")
+@export_range(0.0, 1.0) var mod_min := 0.7
+@export_range(0.0, 1.5) var mod_max := 1.0
 
 var plant_chunks: Dictionary = {}
 
@@ -88,6 +92,9 @@ func create_plant_chunk(chunk_idx: int) -> void:
 				
 				var scene_idx := rng.randi_range(0, plant_set.plant_scenes.size() - 1)
 				var plant = plant_set.plant_scenes[scene_idx].instantiate()
+				
+				var modulation := rng.randf_range(mod_min, mod_max)
+				plant.set_instance_shader_parameter("modulation", modulation)
 				
 				if palette_material:
 					plant.material = palette_material

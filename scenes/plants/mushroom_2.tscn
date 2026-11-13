@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b5gyy46p8bd51"]
+
+[ext_resource type="Texture2D" uid="uid://lehuuuhcs4n4" path="res://assets/world/mushroom2.png" id="1_d17qw"]
+
+[node name="Mushroom2" type="Sprite2D" unique_id=930831327]
+texture = ExtResource("1_d17qw")
+offset = Vector2(1, -14)

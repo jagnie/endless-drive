@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://dvfly3sc82hla" path="res://scripts/plant_family.gd" id="2_0b01g"]
 [ext_resource type="Resource" uid="uid://bobin32hok50s" path="res://resources/forest_trees.tres" id="2_673ud"]
 [ext_resource type="Resource" uid="uid://dva3d7uuuy65b" path="res://resources/desert_trees.tres" id="3_673ud"]
+[ext_resource type="Resource" uid="uid://xvmgssrh8rhi" path="res://resources/wet_trees.tres" id="4_tgeim"]
 
 [resource]
 script = ExtResource("2_0b01g")
-plant_sets = Array[ExtResource("1_s0v70")]([ExtResource("2_673ud"), ExtResource("3_673ud")])
+plant_sets = Array[ExtResource("1_s0v70")]([ExtResource("2_673ud"), ExtResource("3_673ud"), ExtResource("4_tgeim")])
 metadata/_custom_type_script = "uid://dvfly3sc82hla"

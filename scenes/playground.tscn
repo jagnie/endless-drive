@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b2xefofu1oew4" path="res://scenes/ball.tscn" id="3_kddj0"]
 [ext_resource type="PackedScene" uid="uid://dvkiqkl11q1cs" path="res://scenes/player_mockup.tscn" id="4_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://b3gmsj5dehjgb" path="res://scenes/spider.tscn" id="4_q8s1k"]
+[ext_resource type="Resource" uid="uid://bl75ek8tqqnpn" path="res://resources/families/shrubs.tres" id="4_rlvb3"]
 [ext_resource type="Resource" uid="uid://d2gq75wuauswd" path="res://resources/families/grasses.tres" id="5_osidk"]
 [ext_resource type="PackedScene" uid="uid://dk846wa2ugmqg" path="res://scenes/rocks/rock_1.tscn" id="10_x1amm"]
 [ext_resource type="PackedScene" uid="uid://c7hk4lgum3kbu" path="res://scenes/rocks/rock_2.tscn" id="11_2bfhc"]
@@ -27,6 +28,16 @@ seed_offset = 300
 color_1 = Color(0.40160212, 0.11186863, 0.0893052, 1)
 color_2 = Color(0.58527, 0.61386836, 0.21184593, 1)
 color_3 = Color(0.9917515, 0.8621241, 0.7920166, 1)
+mod_min = 0.75
+
+[node name="ShrubManager" type="Node2D" parent="." unique_id=1414915129 node_paths=PackedStringArray("terrain_manager")]
+script = ExtResource("1_mm0a5")
+terrain_manager = NodePath("../TerrainManager")
+palette_material = ExtResource("1_62tve")
+plants = ExtResource("4_rlvb3")
+color_1 = Color(0.24056417, 0.075080775, 0.022328649, 1)
+color_2 = Color(0.2971873, 0.34161687, 0.12632206, 1)
+color_3 = Color(0.86713445, 0.8440829, 0.29926825, 1)
 
 [node name="Balls" type="Node2D" parent="." unique_id=551109711]
 
@@ -48,9 +59,10 @@ plants = ExtResource("5_osidk")
 spacing = 20.0
 random_offset = 20.0
 flip_chance = 0.6
-color_1 = Color(0.102600105, 0.15686136, 0.051377527, 1)
+color_1 = Color(0.18674505, 0.27102923, 0.10858122, 1)
 color_2 = Color(0.53079206, 0.4963082, 0.1009819, 1)
-color_3 = Color(0.9924523, 0.9139773, 0.71833014, 1)
+color_3 = Color(0.8731846, 0.9642213, 0.6700265, 1)
+mod_max = 1.2
 
 [node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player") instance=ExtResource("2_kddj0")]
 player = NodePath("../PlayerMockup")
