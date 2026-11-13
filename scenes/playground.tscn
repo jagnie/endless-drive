@@ -34,15 +34,6 @@ color_2 = Color(0.58527, 0.61386836, 0.21184593, 1)
 color_3 = Color(0.9917515, 0.8621241, 0.7920166, 1)
 mod_min = 0.75
 
-[node name="ShrubManager" type="Node2D" parent="." unique_id=1414915129 node_paths=PackedStringArray("terrain_manager")]
-script = ExtResource("1_mm0a5")
-terrain_manager = NodePath("../TerrainManager")
-palette_material = ExtResource("1_62tve")
-plants = ExtResource("4_rlvb3")
-color_1 = Color(0.24056417, 0.075080775, 0.022328649, 1)
-color_2 = Color(0.2971873, 0.34161687, 0.12632206, 1)
-color_3 = Color(0.86713445, 0.8440829, 0.29926825, 1)
-
 [node name="ShrubManager" type="Node2D" parent="." unique_id=1414915129 node_paths=PackedStringArray("terrain_manager", "sunlight_manager")]
 script = ExtResource("1_mm0a5")
 terrain_manager = NodePath("../TerrainManager")
@@ -77,10 +68,7 @@ flip_chance = 0.6
 color_1 = Color(0.18674505, 0.27102923, 0.10858122, 1)
 color_2 = Color(0.53079206, 0.4963082, 0.1009819, 1)
 color_3 = Color(0.8731846, 0.9642213, 0.6700265, 1)
-<<<<<<< Updated upstream
 mod_max = 1.2
-=======
->>>>>>> Stashed changes
 
 [node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player") instance=ExtResource("2_kddj0")]
 player = NodePath("../PlayerMockup")
