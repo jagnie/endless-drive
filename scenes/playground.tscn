@@ -7,11 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b2xefofu1oew4" path="res://scenes/ball.tscn" id="3_kddj0"]
 [ext_resource type="PackedScene" uid="uid://dvkiqkl11q1cs" path="res://scenes/player_mockup.tscn" id="4_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://b3gmsj5dehjgb" path="res://scenes/spider.tscn" id="4_q8s1k"]
-<<<<<<< Updated upstream
 [ext_resource type="Resource" uid="uid://bl75ek8tqqnpn" path="res://resources/families/shrubs.tres" id="4_rlvb3"]
-=======
-[ext_resource type="Resource" path="res://resources/families/shrubs.tres" id="4_rlvb3"]
->>>>>>> Stashed changes
 [ext_resource type="Resource" uid="uid://d2gq75wuauswd" path="res://resources/families/grasses.tres" id="5_osidk"]
 [ext_resource type="PackedScene" uid="uid://dk846wa2ugmqg" path="res://scenes/rocks/rock_1.tscn" id="10_x1amm"]
 [ext_resource type="PackedScene" uid="uid://c7hk4lgum3kbu" path="res://scenes/rocks/rock_2.tscn" id="11_2bfhc"]
