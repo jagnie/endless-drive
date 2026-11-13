@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cne8lmeuo0cry"]
+
+[ext_resource type="Script" uid="uid://cdrn1lgu2otmy" path="res://scripts/sunlight_manager.gd" id="1_jducf"]
+
+[node name="SunlightManager" type="Node" unique_id=1089063742]
+script = ExtResource("1_jducf")

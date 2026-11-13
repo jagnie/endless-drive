@@ -5,6 +5,7 @@ extends Node2D
 @export var palette_material: ShaderMaterial
 
 @export var plants: PlantFamily
+@export var sunlight_manager: Node
 
 @export_group("spawning")
 @export var spacing := 200.0
@@ -30,6 +31,12 @@ func _ready() -> void:
 	update_palette(color_1, color_2, color_3)
 	
 	terrain_manager.seed_changed.connect(update_plants)
+	sunlight_manager.time_changed.connect(update_daylight)
+
+
+func update_daylight(val: float) -> void:
+	if palette_material:
+		palette_material.set_shader_parameter("daylight", val)
 
 
 func update_palette(c1: Color, c2: Color, c3: Color) -> void:
