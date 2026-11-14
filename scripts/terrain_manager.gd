@@ -8,7 +8,6 @@ signal seed_changed
 @export var ground_material: ShaderMaterial
 
 @export_group("world params")
-@export var total_chunks: int = 20
 @export var chunk_width: float = 1400.0
 @export var chunks_ahead: int = 3
 @export var chunks_behind: int = 1
@@ -23,9 +22,7 @@ signal seed_changed
 
 var chunks: Dictionary = {}
 
-var world_width: float:
-	get:
-		return total_chunks * chunk_width
+
 
 func _ready() -> void:
 	self.z_index = 5
@@ -81,8 +78,8 @@ func update_chunks() -> void:
 		return
 	
 	var current_chunk := int(floor(player.global_position.x / chunk_width))
-	var first_chunk := maxi(0, current_chunk - chunks_behind)
-	var last_chunk := mini(total_chunks-1, current_chunk + chunks_ahead)
+	var first_chunk := current_chunk - chunks_behind
+	var last_chunk := current_chunk + chunks_ahead
 	
 	#making the needed chunks
 	for chunk_idx in range(first_chunk, last_chunk + 1):

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://sbkmgrks2ghi"]
+
+[ext_resource type="Texture2D" uid="uid://bdht8q8mokib7" path="res://assets/car/wheel.png" id="1_hm1pg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qhqgy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lnniq"]
+radius = 27.0
+
+[node name="Wheel" type="RigidBody2D" unique_id=639417234 groups=["player", "wheel"]]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_qhqgy")
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1768655689 groups=["wheel_sprite"]]
+texture = ExtResource("1_hm1pg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834258511]
+shape = SubResource("CircleShape2D_lnniq")

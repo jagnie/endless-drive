@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b2aouorsqup8w"]
+
+[ext_resource type="Texture2D" uid="uid://kdqe0itka6sq" path="res://assets/car/carbody.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c6w8m3qi1w4ax" path="res://scripts/car/player.gd" id="1_qhqgy"]
+[ext_resource type="Material" uid="uid://ds0kdymtuuiix" path="res://assets/shaders/plant_test.tres" id="1_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://sbkmgrks2ghi" path="res://scenes/wheel.tscn" id="2_g2els"]
+[ext_resource type="Script" uid="uid://bq21g01n248f8" path="res://scripts/car/camera.gd" id="4_dqkch"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qhqgy"]
+
+[node name="Player" type="RigidBody2D" unique_id=1216537767 groups=["player"]]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_qhqgy")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_qhqgy")
+palette_material = ExtResource("1_qlg0r")
+wheel_material = ExtResource("1_qlg0r")
+day_color_1 = Color(0.120506205, 0.15322784, 0.26754937, 1)
+day_color_2 = Color(0.7988247, 0.1544576, 0.2686102, 1)
+day_color_3 = Color(0.9793512, 0.7952164, 0.54733974, 1)
+mid_color_1 = Color(0.23137102, 0.19136572, 0.34641597, 1)
+mid_color_2 = Color(0.92115456, 0.17198363, 0.40297738, 1)
+mid_color_3 = Color(0.98243636, 0.78294086, 0.74519974, 1)
+night_color_1 = Color(0.07985682, 0.15669298, 0.18054748, 1)
+night_color_2 = Color(0.27881497, 0.31234908, 0.35301137, 1)
+night_color_3 = Color(0.89908856, 0.8481057, 0.8362564, 1)
+w_day_color_1 = Color(0.16551664, 0.12031979, 0.18800667, 1)
+w_day_color_2 = Color(0.43198562, 0.49164402, 0.5357122, 1)
+w_day_color_3 = Color(0.89663744, 0.934724, 0.94529706, 1)
+w_mid_color_1 = Color(0.096623264, 0.10007202, 0.18330348, 1)
+w_mid_color_2 = Color(0.5656754, 0.31384596, 0.4933079, 1)
+w_mid_color_3 = Color(0.8324654, 0.65014654, 0.7477031, 1)
+w_night_color_1 = Color(0.0650355, 0.08356392, 0.099002875, 1)
+w_night_color_2 = Color(0.17277104, 0.20750126, 0.2722331, 1)
+w_night_color_3 = Color(0.45196962, 0.47905594, 0.5953147, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1476906762]
+texture = ExtResource("1_3vyb7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=499256771]
+polygon = PackedVector2Array(-125, 1, -125, 42, -116, 52, 114, 50, 125, 29, 121, 4, 60, -15, 35, -45, 20, -55, -50, -54, -60, -41, -68, -13)
+
+[node name="WheelJoint1" type="PinJoint2D" parent="." unique_id=1097334240]
+position = Vector2(-76, 60)
+node_a = NodePath("..")
+node_b = NodePath("Wheel")
+softness = 1.5
+
+[node name="Wheel" parent="WheelJoint1" unique_id=639417234 instance=ExtResource("2_g2els")]
+
+[node name="WheelJoint2" type="PinJoint2D" parent="." unique_id=534680438]
+position = Vector2(71, 60)
+node_a = NodePath("..")
+node_b = NodePath("Wheel")
+softness = 1.5
+
+[node name="Wheel" parent="WheelJoint2" unique_id=1439317269 instance=ExtResource("2_g2els")]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1971640767]
+position = Vector2(-3, -3)
+offset = Vector2(300, -50)
+zoom = Vector2(0.805, 0.805)
+script = ExtResource("4_dqkch")

@@ -6,14 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://cne8lmeuo0cry" path="res://scenes/sunlight_manager.tscn" id="1_k63md"]
 [ext_resource type="Script" uid="uid://b6v8rcyh6m6x1" path="res://scripts/plant_manager.gd" id="1_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://dqgm1ww5ontlw" path="res://scenes/terrain_manager.tscn" id="2_kddj0"]
-[ext_resource type="PackedScene" uid="uid://b2xefofu1oew4" path="res://scenes/ball.tscn" id="3_kddj0"]
-[ext_resource type="PackedScene" uid="uid://dvkiqkl11q1cs" path="res://scenes/player_mockup.tscn" id="4_mm0a5"]
 [ext_resource type="Resource" uid="uid://bl75ek8tqqnpn" path="res://resources/families/shrubs.tres" id="4_rlvb3"]
 [ext_resource type="Resource" uid="uid://d2gq75wuauswd" path="res://resources/families/grasses.tres" id="5_osidk"]
 [ext_resource type="Script" uid="uid://dw8oq0yhyiwoc" path="res://scripts/time_label.gd" id="9_fn4oh"]
 [ext_resource type="PackedScene" uid="uid://dk846wa2ugmqg" path="res://scenes/rocks/rock_1.tscn" id="10_x1amm"]
 [ext_resource type="PackedScene" uid="uid://c7hk4lgum3kbu" path="res://scenes/rocks/rock_2.tscn" id="11_2bfhc"]
+[ext_resource type="PackedScene" uid="uid://b2aouorsqup8w" path="res://scenes/player.tscn" id="12_j30dx"]
 [ext_resource type="PackedScene" uid="uid://dkoqdk0l5sjk5" path="res://scenes/rocks/rock_3.tscn" id="12_osidk"]
+[ext_resource type="Shader" uid="uid://dxqgagx4g7v0n" path="res://assets/shaders/colors.gdshader" id="13_2ilni"]
 [ext_resource type="Resource" uid="uid://dq2751or0qmi8" path="res://resources/families/trees.tres" id="13_rdeg0"]
 [ext_resource type="PackedScene" uid="uid://cni76kxckcqgq" path="res://scenes/rocks/rock_4.tscn" id="13_rlvb3"]
 
@@ -26,6 +26,18 @@ shader_parameter/mid_top = Color(0.4421421, 0.26530194, 0.45345825, 1)
 shader_parameter/mid_horizon = Color(0.9540089, 0.7099158, 0.52497786, 1)
 shader_parameter/day_top = Color(0.7300637, 0.90515435, 0.9037041, 1)
 shader_parameter/day_horizon = Color(0.9002275, 0.95949656, 0.98372537, 1)
+
+[sub_resource type="Gradient" id="Gradient_bawn3"]
+colors = PackedColorArray(0.46130097, 0.16576973, 0.23453656, 1, 0.89278495, 0.959065, 0.80825996, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bawn3"]
+gradient = SubResource("Gradient_bawn3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ilni"]
+resource_local_to_scene = true
+shader = ExtResource("13_2ilni")
+shader_parameter/palette = SubResource("GradientTexture1D_bawn3")
+shader_parameter/time_of_day = 1.0
 
 [node name="Playground" type="Node2D" unique_id=809575267]
 
@@ -45,6 +57,7 @@ script = ExtResource("1_j30dx")
 sunlight_manager = NodePath("../../SunlightManager")
 
 [node name="SunlightManager" parent="." unique_id=1089063742 instance=ExtResource("1_k63md")]
+day_in_seconds = 30
 
 [node name="TreeManager" type="Node2D" parent="." unique_id=143381576 node_paths=PackedStringArray("terrain_manager", "sunlight_manager")]
 material = ExtResource("1_62tve")
@@ -84,17 +97,6 @@ night_color_2 = Color(0.49731332, 0.5778784, 0.63103986, 1)
 night_color_3 = Color(0.56842065, 0.6064583, 0.63253367, 1)
 mod_max = 1.145
 
-[node name="Balls" type="Node2D" parent="." unique_id=551109711]
-
-[node name="Ball1" parent="Balls" unique_id=767019889 instance=ExtResource("3_kddj0")]
-position = Vector2(973, -282)
-
-[node name="Ball2" parent="Balls" unique_id=35494556 instance=ExtResource("3_kddj0")]
-position = Vector2(1029, -227)
-
-[node name="Ball3" parent="Balls" unique_id=771216556 instance=ExtResource("3_kddj0")]
-position = Vector2(885, -217)
-
 [node name="GrassManager" type="Node2D" parent="." unique_id=343759057 node_paths=PackedStringArray("terrain_manager", "sunlight_manager")]
 z_index = 2
 script = ExtResource("1_mm0a5")
@@ -117,9 +119,8 @@ night_color_3 = Color(0.47029805, 0.60524744, 0.5636083, 1)
 mod_max = 1.2
 
 [node name="TerrainManager" parent="." unique_id=208494635 node_paths=PackedStringArray("player", "sunlight_manager") instance=ExtResource("2_kddj0")]
-player = NodePath("../PlayerMockup")
+player = NodePath("../Player")
 sunlight_manager = NodePath("../SunlightManager")
-total_chunks = 50
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=801972283]
 
@@ -148,7 +149,11 @@ layout_mode = 2
 text = "moisture
 "
 
-[node name="PlayerMockup" parent="." unique_id=508358368 instance=ExtResource("4_mm0a5")]
+[node name="Player" parent="." unique_id=1216537767 node_paths=PackedStringArray("sunlight_manager") instance=ExtResource("12_j30dx")]
+position = Vector2(476, 0)
+sunlight_manager = NodePath("../SunlightManager")
+palette_material = SubResource("ShaderMaterial_2ilni")
+wheel_material = SubResource("ShaderMaterial_2ilni")
 
 [node name="Rocks" type="Node2D" parent="." unique_id=1455059819]
 

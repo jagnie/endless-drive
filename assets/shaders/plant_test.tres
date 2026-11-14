@@ -2,6 +2,14 @@
 
 [ext_resource type="Shader" uid="uid://dxqgagx4g7v0n" path="res://assets/shaders/colors.gdshader" id="1_bawn3"]
 
+[sub_resource type="Gradient" id="Gradient_bawn3"]
+colors = PackedColorArray(0.46130097, 0.16576973, 0.23453656, 1, 0.89278495, 0.959065, 0.80825996, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bawn3"]
+gradient = SubResource("Gradient_bawn3")
+
 [resource]
 resource_local_to_scene = true
 shader = ExtResource("1_bawn3")
+shader_parameter/palette = SubResource("GradientTexture1D_bawn3")
+shader_parameter/time_of_day = 1.0
