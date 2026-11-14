@@ -44,12 +44,14 @@ extends Node2D
 @export var mtn_mountains := 2000
 @export var mtn_erosion := 100
 
-@export_group("appearance")
-@export var day_color: Color
-@export var mid_color: Color
-@export var night_color: Color
+#@export_group("appearance")
+#@export var day_color: Color
+#@export var mid_color: Color
+#@export var night_color: Color
 
 @onready var collision_shape : CollisionPolygon2D = $StaticBody2D/CollisionPolygon2D
+@onready var ground_polygon: Polygon2D = $GroundPolygon
+@export var ground_material: ShaderMaterial
 
 # noise
 var biome_noise := FastNoiseLite.new()
@@ -66,7 +68,7 @@ var current_ground_color: Color
 var time_of_day:= 0.5
 
 func _ready() -> void:
-	current_ground_color = day_color
+	ground_polygon.material = ground_material
 	rebuild_terrain()
 
 
@@ -193,30 +195,28 @@ func _draw() -> void:
 	polygon.append(Vector2(terrain_width + 1.0, terrain_depth))
 	polygon.append(Vector2(-1.0, terrain_depth))
 	
-	draw_colored_polygon(polygon, current_ground_color)
-	
-	#outline
-	#draw_polyline(surface_points, outline_color, outline_width, true)
+	#draw_colored_polygon(polygon, current_ground_color)
+	ground_polygon.polygon = polygon
 
 
-func update_ground_color(time: float) -> void:
-	time_of_day = time
-	if time < 0.2083:
-		current_ground_color = night_color
-	elif time < 0.25:
-		var t := smooth_value((time - 0.2083)/(0.25-0.2083))
-		current_ground_color = night_color.lerp(mid_color, t)
-	elif time < 0.2917:
-		var t := smooth_value((time - 0.25)/(0.2927-0.25))
-		current_ground_color = mid_color.lerp(day_color, t)
-	elif time < 0.7083:
-		current_ground_color = day_color
-	elif time < 0.75:
-		var t := smooth_value((time - 0.7083)/(0.75-0.7083))
-		current_ground_color = day_color.lerp(mid_color, t)
-	elif time < 0.7917:
-		var t := smooth_value((time - 0.75)/(0.7917-0.75))
-		current_ground_color = mid_color.lerp(night_color, t)
-	else:
-		current_ground_color = night_color
-	queue_redraw()
+#func update_ground_color(time: float) -> void:
+	#time_of_day = time
+	#if time < 0.2083:
+		#current_ground_color = night_color
+	#elif time < 0.25:
+		#var t := smooth_value((time - 0.2083)/(0.25-0.2083))
+		#current_ground_color = night_color.lerp(mid_color, t)
+	#elif time < 0.2917:
+		#var t := smooth_value((time - 0.25)/(0.2927-0.25))
+		#current_ground_color = mid_color.lerp(day_color, t)
+	#elif time < 0.7083:
+		#current_ground_color = day_color
+	#elif time < 0.75:
+		#var t := smooth_value((time - 0.7083)/(0.75-0.7083))
+		#current_ground_color = day_color.lerp(mid_color, t)
+	#elif time < 0.7917:
+		#var t := smooth_value((time - 0.75)/(0.7917-0.75))
+		#current_ground_color = mid_color.lerp(night_color, t)
+	#else:
+		#current_ground_color = night_color
+	#queue_redraw()

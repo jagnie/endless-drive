@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://26mk7ta6xovn"]
+
+[ext_resource type="Shader" uid="uid://1uci1fa28ia8" path="res://assets/shaders/ground.gdshader" id="1_8kkvd"]
+
+[resource]
+shader = ExtResource("1_8kkvd")
+shader_parameter/time_of_day = 0.5
+shader_parameter/day_color = Color(0.10980392, 0.105882354, 0.019607844, 1)
+shader_parameter/mid_color = Color(0.12941177, 0.047058824, 0.007843138, 1)
+shader_parameter/night_color = Color(0.078431375, 0.08235294, 0.1254902, 1)

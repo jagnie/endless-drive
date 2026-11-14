@@ -6,6 +6,49 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_w8mm8"]
 bounce = 0.69
 
+[sub_resource type="Shader" id="Shader_cxlvu"]
+code = "shader_type canvas_item;
+
+uniform float time_of_day : hint_range(0.0, 1.0) = 0.5;
+
+uniform vec4 day_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform vec4 mid_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform vec4 night_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+
+void fragment() {
+	float time = time_of_day;
+	vec4 ground_color;
+	
+	if (time < 0.2083) {
+		ground_color = night_color;
+	} else if (time < 0.25) {
+		float t = smoothstep(0.2083, 0.25, time);
+		ground_color = mix(night_color, mid_color, t);
+	} else if (time < 0.2917) {
+		float t = smoothstep(0.25, 0.2917, time);
+		ground_color = mix(mid_color, day_color, t);
+	} else if (time < 0.7083) {
+		ground_color = day_color;
+	} else if (time < 0.75) {
+		float t = smoothstep(0.7083, 0.75, time);
+		ground_color = mix(day_color, mid_color, t);
+	} else if (time < 0.7917) {
+		float t = smoothstep(0.75, 0.7917, time);
+		ground_color = mix(mid_color, night_color, t);
+	} else {
+		ground_color = night_color;
+	}
+	COLOR = vec4(ground_color.rgb, ground_color.a * COLOR.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f7cbr"]
+shader = SubResource("Shader_cxlvu")
+shader_parameter/time_of_day = 0.5
+shader_parameter/day_color = Color(0.7212493, 0.70513856, 0.3177546, 1)
+shader_parameter/mid_color = Color(0.8354131, 0.46096516, 0.22804633, 1)
+shader_parameter/night_color = Color(0.476035, 0.48955202, 0.6223535, 1)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnniq"]
 radius = 18.110771
 
@@ -17,6 +60,7 @@ freeze_mode = 1
 script = ExtResource("1_cxlvu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1393854675]
+material = SubResource("ShaderMaterial_f7cbr")
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_cxlvu")
 

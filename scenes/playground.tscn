@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://dqgm1ww5ontlw" path="res://scenes/terrain_manager.tscn" id="2_kddj0"]
 [ext_resource type="PackedScene" uid="uid://b2xefofu1oew4" path="res://scenes/ball.tscn" id="3_kddj0"]
 [ext_resource type="PackedScene" uid="uid://dvkiqkl11q1cs" path="res://scenes/player_mockup.tscn" id="4_mm0a5"]
-[ext_resource type="PackedScene" uid="uid://b3gmsj5dehjgb" path="res://scenes/spider.tscn" id="4_q8s1k"]
 [ext_resource type="Resource" uid="uid://bl75ek8tqqnpn" path="res://resources/families/shrubs.tres" id="4_rlvb3"]
 [ext_resource type="Resource" uid="uid://d2gq75wuauswd" path="res://resources/families/grasses.tres" id="5_osidk"]
 [ext_resource type="Script" uid="uid://dw8oq0yhyiwoc" path="res://scripts/time_label.gd" id="9_fn4oh"]
@@ -20,7 +19,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j30dx"]
 shader = ExtResource("1_2ilni")
-shader_parameter/time_of_day = 0.5
+shader_parameter/time_of_day = 0.230000010925
 shader_parameter/night_top = Color(0.060195617, 0.12310863, 0.15805379, 1)
 shader_parameter/night_horizon = Color(0.26865676, 0.3583886, 0.38672408, 1)
 shader_parameter/mid_top = Color(0.4421421, 0.26530194, 0.45345825, 1)
@@ -148,9 +147,6 @@ text = "biome"
 layout_mode = 2
 text = "moisture
 "
-
-[node name="Spider" parent="." unique_id=425102321 instance=ExtResource("4_q8s1k")]
-position = Vector2(680, -263)
 
 [node name="PlayerMockup" parent="." unique_id=508358368 instance=ExtResource("4_mm0a5")]
 

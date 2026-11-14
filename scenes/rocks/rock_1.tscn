@@ -2,6 +2,7 @@
 
 [ext_resource type="PhysicsMaterial" uid="uid://7hbjlg2eai5v" path="res://scenes/rocks/rock.tres" id="1_4kxr8"]
 [ext_resource type="Texture2D" uid="uid://bf35rejylvuvb" path="res://assets/world/rock1.png" id="1_i0op6"]
+[ext_resource type="Material" uid="uid://26mk7ta6xovn" path="res://assets/shaders/ground.tres" id="2_r00hl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lnniq"]
 radius = 5.0
@@ -11,6 +12,7 @@ height = 16.0
 physics_material_override = ExtResource("1_4kxr8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1703114790]
+material = ExtResource("2_r00hl")
 texture = ExtResource("1_i0op6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=511625064]

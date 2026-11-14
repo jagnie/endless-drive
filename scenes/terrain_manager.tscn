@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://osh3q75xe6jn" path="res://scripts/terrain_manager.gd" id="1_uufp6"]
 [ext_resource type="PackedScene" uid="uid://cjkoluecufw4r" path="res://scenes/terrain_chunk.tscn" id="2_1utgy"]
+[ext_resource type="Material" uid="uid://26mk7ta6xovn" path="res://assets/shaders/ground.tres" id="3_1utgy"]
 
 [node name="TerrainManager" type="Node2D" unique_id=208494635]
 script = ExtResource("1_uufp6")
 chunk_scene = ExtResource("2_1utgy")
+ground_material = ExtResource("3_1utgy")
