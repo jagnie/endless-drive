@@ -45,7 +45,7 @@ polygon = PackedVector2Array(-125, 1, -125, 42, -116, 52, 114, 50, 125, 29, 121,
 position = Vector2(-76, 60)
 node_a = NodePath("..")
 node_b = NodePath("Wheel")
-softness = 1.5
+softness = 0.8
 
 [node name="Wheel" parent="WheelJoint1" unique_id=639417234 instance=ExtResource("2_g2els")]
 
@@ -53,7 +53,7 @@ softness = 1.5
 position = Vector2(71, 60)
 node_a = NodePath("..")
 node_b = NodePath("Wheel")
-softness = 1.5
+softness = 0.8
 
 [node name="Wheel" parent="WheelJoint2" unique_id=1439317269 instance=ExtResource("2_g2els")]
 
