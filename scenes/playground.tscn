@@ -35,7 +35,7 @@ colors = PackedColorArray(0.46130097, 0.16576973, 0.23453656, 1, 0.89278495, 0.9
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_bawn3"]
 gradient = SubResource("Gradient_bawn3")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6c7b"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d3jfy"]
 resource_local_to_scene = true
 shader = ExtResource("13_2ilni")
 shader_parameter/palette = SubResource("GradientTexture1D_bawn3")
@@ -59,7 +59,6 @@ script = ExtResource("1_j30dx")
 sunlight_manager = NodePath("../../SunlightManager")
 
 [node name="SunlightManager" parent="." unique_id=1089063742 instance=ExtResource("1_k63md")]
-start_time = 0.25
 
 [node name="BackgroundManager" parent="." unique_id=581860250 node_paths=PackedStringArray("sunlight_manager") instance=ExtResource("4_2ilni")]
 sunlight_manager = NodePath("../SunlightManager")
@@ -165,8 +164,8 @@ text = "moisture
 [node name="Player" parent="." unique_id=1216537767 node_paths=PackedStringArray("sunlight_manager") instance=ExtResource("12_j30dx")]
 position = Vector2(476, 0)
 sunlight_manager = NodePath("../SunlightManager")
-palette_material = SubResource("ShaderMaterial_q6c7b")
-wheel_material = SubResource("ShaderMaterial_q6c7b")
+palette_material = SubResource("ShaderMaterial_d3jfy")
+wheel_material = SubResource("ShaderMaterial_d3jfy")
 
 [node name="Rocks" type="Node2D" parent="." unique_id=1455059819]
 
