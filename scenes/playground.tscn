@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cne8lmeuo0cry" path="res://scenes/sunlight_manager.tscn" id="1_k63md"]
 [ext_resource type="Script" uid="uid://b6v8rcyh6m6x1" path="res://scripts/plant_manager.gd" id="1_mm0a5"]
 [ext_resource type="PackedScene" uid="uid://dqgm1ww5ontlw" path="res://scenes/terrain_manager.tscn" id="2_kddj0"]
+[ext_resource type="PackedScene" uid="uid://ck0kf3sr5kesw" path="res://scenes/background_manager.tscn" id="4_2ilni"]
 [ext_resource type="Resource" uid="uid://bl75ek8tqqnpn" path="res://resources/families/shrubs.tres" id="4_rlvb3"]
+[ext_resource type="Material" uid="uid://26mk7ta6xovn" path="res://assets/shaders/ground.tres" id="5_d3jfy"]
 [ext_resource type="Resource" uid="uid://d2gq75wuauswd" path="res://resources/families/grasses.tres" id="5_osidk"]
 [ext_resource type="Script" uid="uid://dw8oq0yhyiwoc" path="res://scripts/time_label.gd" id="9_fn4oh"]
 [ext_resource type="PackedScene" uid="uid://dk846wa2ugmqg" path="res://scenes/rocks/rock_1.tscn" id="10_x1amm"]
@@ -33,7 +35,7 @@ colors = PackedColorArray(0.46130097, 0.16576973, 0.23453656, 1, 0.89278495, 0.9
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_bawn3"]
 gradient = SubResource("Gradient_bawn3")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ilni"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6c7b"]
 resource_local_to_scene = true
 shader = ExtResource("13_2ilni")
 shader_parameter/palette = SubResource("GradientTexture1D_bawn3")
@@ -57,7 +59,18 @@ script = ExtResource("1_j30dx")
 sunlight_manager = NodePath("../../SunlightManager")
 
 [node name="SunlightManager" parent="." unique_id=1089063742 instance=ExtResource("1_k63md")]
-day_in_seconds = 30
+start_time = 0.25
+
+[node name="BackgroundManager" parent="." unique_id=581860250 node_paths=PackedStringArray("sunlight_manager") instance=ExtResource("4_2ilni")]
+sunlight_manager = NodePath("../SunlightManager")
+far_material = ExtResource("5_d3jfy")
+near_material = ExtResource("5_d3jfy")
+far_day = Color(0.4627451, 0.7647059, 0.7254902, 1)
+far_mid = Color(0.40784314, 0.25882354, 0.36078432, 1)
+far_night = Color(0.07058824, 0.13725491, 0.16862746, 1)
+near_day = Color(0.24705882, 0.5372549, 0.5058824, 1)
+near_mid = Color(0.29411766, 0.05882353, 0.1882353, 1)
+near_night = Color(0.047058824, 0.050980393, 0.078431375, 1)
 
 [node name="TreeManager" type="Node2D" parent="." unique_id=143381576 node_paths=PackedStringArray("terrain_manager", "sunlight_manager")]
 material = ExtResource("1_62tve")
@@ -152,8 +165,8 @@ text = "moisture
 [node name="Player" parent="." unique_id=1216537767 node_paths=PackedStringArray("sunlight_manager") instance=ExtResource("12_j30dx")]
 position = Vector2(476, 0)
 sunlight_manager = NodePath("../SunlightManager")
-palette_material = SubResource("ShaderMaterial_2ilni")
-wheel_material = SubResource("ShaderMaterial_2ilni")
+palette_material = SubResource("ShaderMaterial_q6c7b")
+wheel_material = SubResource("ShaderMaterial_q6c7b")
 
 [node name="Rocks" type="Node2D" parent="." unique_id=1455059819]
 

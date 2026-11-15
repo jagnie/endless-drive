@@ -64,8 +64,11 @@ var moisture_noise := FastNoiseLite.new()
 var surface_points : PackedVector2Array = []
 
 
+
 var current_ground_color: Color
 var time_of_day:= 0.5
+
+
 
 func _ready() -> void:
 	ground_polygon.material = ground_material
@@ -197,26 +200,3 @@ func _draw() -> void:
 	
 	#draw_colored_polygon(polygon, current_ground_color)
 	ground_polygon.polygon = polygon
-
-
-#func update_ground_color(time: float) -> void:
-	#time_of_day = time
-	#if time < 0.2083:
-		#current_ground_color = night_color
-	#elif time < 0.25:
-		#var t := smooth_value((time - 0.2083)/(0.25-0.2083))
-		#current_ground_color = night_color.lerp(mid_color, t)
-	#elif time < 0.2917:
-		#var t := smooth_value((time - 0.25)/(0.2927-0.25))
-		#current_ground_color = mid_color.lerp(day_color, t)
-	#elif time < 0.7083:
-		#current_ground_color = day_color
-	#elif time < 0.75:
-		#var t := smooth_value((time - 0.7083)/(0.75-0.7083))
-		#current_ground_color = day_color.lerp(mid_color, t)
-	#elif time < 0.7917:
-		#var t := smooth_value((time - 0.75)/(0.7917-0.75))
-		#current_ground_color = mid_color.lerp(night_color, t)
-	#else:
-		#current_ground_color = night_color
-	#queue_redraw()

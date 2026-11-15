@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://gvuermso6gdb"]
+
+[ext_resource type="Script" uid="uid://d3get8suq0wfa" path="res://scripts/background_chunk.gd" id="1_2xt3d"]
+
+[node name="BackgroundChunk" type="Node2D" unique_id=303483915]
+script = ExtResource("1_2xt3d")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=899473869]
+z_index = -20

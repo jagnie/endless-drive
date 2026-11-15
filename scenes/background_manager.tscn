@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ck0kf3sr5kesw"]
+
+[ext_resource type="Script" uid="uid://c2gx1fy85fvcl" path="res://scripts/background_manager.gd" id="1_kp3qb"]
+[ext_resource type="PackedScene" uid="uid://gvuermso6gdb" path="res://scenes/background_chunk.tscn" id="2_46we0"]
+
+[node name="BackgroundManager" type="Node2D" unique_id=581860250]
+script = ExtResource("1_kp3qb")
+bg_chunk = ExtResource("2_46we0")
+far_parallax = 0.08
+near_y = 300.0
+near_parallax = 0.6
