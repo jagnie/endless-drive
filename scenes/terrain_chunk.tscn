@@ -15,7 +15,7 @@ z_index = 5
 script = ExtResource("1_6g70i")
 sample_spacing = 15.0
 biome_frequency = 0.001
-mtn_mountains = 4000
+water_threshold = 0.49999
 ground_material = SubResource("ShaderMaterial_6g70i")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1033999554]

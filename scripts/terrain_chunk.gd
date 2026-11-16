@@ -41,16 +41,19 @@ extends Node2D
 
 @export_group("mountains")
 @export var mtn_basic := 50
-@export var mtn_mountains := 2000
+@export var mtn_mountains := 800
 @export var mtn_erosion := 100
 
-#@export_group("appearance")
-#@export var day_color: Color
-#@export var mid_color: Color
-#@export var night_color: Color
+@export_group("water")
+@export_range(0.0, 0.49999) var water_threshold := 0.2
+@export var water_basic := 0
+@export var water_mountains := 0
+@export var water_erosion := 0
+
 
 @onready var collision_shape : CollisionPolygon2D = $StaticBody2D/CollisionPolygon2D
 @onready var ground_polygon: Polygon2D = $GroundPolygon
+@export_group("color")
 @export var ground_material: ShaderMaterial
 
 # noise
@@ -107,7 +110,9 @@ func get_biome(world_x : float) -> String:
 	#0.0 - 0.5 - plains
 	#0.5 - x - hills
 	# x - 1.0 - mtn
-	if biome_value < 0.5:
+	if biome_value < water_threshold:
+		return "empty"
+	elif biome_value < 0.5:
 		return "plains"
 	elif biome_value < mountain_start:
 		return "hills" 
@@ -138,24 +143,29 @@ func get_height(x : float) -> float:
 	var erosion_amp: float
 	
 	#przejścia między biomami
-	if biome_value < mountain_start:
-		var blend := smooth_value(biome_value * 2.0)
+	if biome_value < 0.5:
+		var blend := smooth_value(biome_value / 0.5)
 		
 		basic_amp = lerpf(plains_basic, hills_basic, blend)
 		mountain_amp = lerpf(plains_mountains, hills_mountains, blend)
 		erosion_amp = lerpf(plains_erosion, hills_erosion, blend)
-	else:
-		var blend := smooth_value((biome_value - mountain_start) / (1.0 - mountain_start))
+	elif biome_value < mountain_start:
+		var blend := smooth_value((biome_value - 0.5) / (mountain_start - 0.5))
 		
 		basic_amp = lerpf(hills_basic, mtn_basic, blend)
 		mountain_amp = lerpf(hills_mountains, mtn_mountains, blend)
 		erosion_amp = lerpf(hills_erosion, mtn_erosion, blend)
+	else:
+		basic_amp = mtn_basic
+		mountain_amp = mtn_mountains
+		erosion_amp = mtn_erosion
 		
 	var base := noise_basic.get_noise_1d(x) * basic_amp
 	var mountain : float = abs(noise_mountains.get_noise_1d(x)) * mountain_amp
 	var erosion : float= abs(noise_erosion.get_noise_1d(x)) * erosion_amp
-	#return  - base + mountain - erosion
+	
 	return mountain - base - erosion
+
 
 
 func get_surface_y(world_x: float) -> float:
