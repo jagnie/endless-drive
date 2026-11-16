@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://26mk7ta6xovn" path="res://assets/shaders/ground.tres" id="5_d3jfy"]
 [ext_resource type="Resource" uid="uid://d2gq75wuauswd" path="res://resources/families/grasses.tres" id="5_osidk"]
 [ext_resource type="Script" uid="uid://dw8oq0yhyiwoc" path="res://scripts/time_label.gd" id="9_fn4oh"]
+[ext_resource type="PackedScene" uid="uid://bwh54o7pwva8n" path="res://scenes/water_manager.tscn" id="9_q6c7b"]
 [ext_resource type="PackedScene" uid="uid://dk846wa2ugmqg" path="res://scenes/rocks/rock_1.tscn" id="10_x1amm"]
 [ext_resource type="PackedScene" uid="uid://c7hk4lgum3kbu" path="res://scenes/rocks/rock_2.tscn" id="11_2bfhc"]
 [ext_resource type="PackedScene" uid="uid://b2aouorsqup8w" path="res://scenes/player.tscn" id="12_j30dx"]
@@ -35,7 +36,7 @@ colors = PackedColorArray(0.46130097, 0.16576973, 0.23453656, 1, 0.89278495, 0.9
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_bawn3"]
 gradient = SubResource("Gradient_bawn3")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d3jfy"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6c7b"]
 resource_local_to_scene = true
 shader = ExtResource("13_2ilni")
 shader_parameter/palette = SubResource("GradientTexture1D_bawn3")
@@ -59,6 +60,7 @@ script = ExtResource("1_j30dx")
 sunlight_manager = NodePath("../../SunlightManager")
 
 [node name="SunlightManager" parent="." unique_id=1089063742 instance=ExtResource("1_k63md")]
+day_in_seconds = 60
 
 [node name="BackgroundManager" parent="." unique_id=581860250 node_paths=PackedStringArray("sunlight_manager") instance=ExtResource("4_2ilni")]
 sunlight_manager = NodePath("../SunlightManager")
@@ -91,6 +93,10 @@ night_color_1 = Color(0.118239336, 0.11646036, 0.17065898, 1)
 night_color_2 = Color(0.33570343, 0.44288006, 0.45423973, 1)
 night_color_3 = Color(0.55703676, 0.6563821, 0.64825004, 1)
 mod_min = 0.75
+
+[node name="WaterManager" parent="." unique_id=2121632119 node_paths=PackedStringArray("player") instance=ExtResource("9_q6c7b")]
+player = NodePath("../Player")
+water_level = 400.0
 
 [node name="ShrubManager" type="Node2D" parent="." unique_id=1414915129 node_paths=PackedStringArray("terrain_manager", "sunlight_manager")]
 script = ExtResource("1_mm0a5")
@@ -162,10 +168,10 @@ text = "moisture
 "
 
 [node name="Player" parent="." unique_id=1216537767 node_paths=PackedStringArray("sunlight_manager") instance=ExtResource("12_j30dx")]
-position = Vector2(476, 0)
+position = Vector2(476, -554)
 sunlight_manager = NodePath("../SunlightManager")
-palette_material = SubResource("ShaderMaterial_d3jfy")
-wheel_material = SubResource("ShaderMaterial_d3jfy")
+palette_material = SubResource("ShaderMaterial_q6c7b")
+wheel_material = SubResource("ShaderMaterial_q6c7b")
 
 [node name="Rocks" type="Node2D" parent="." unique_id=1455059819]
 

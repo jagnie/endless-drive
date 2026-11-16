@@ -9,6 +9,8 @@ radius = 9.0
 height = 20.0
 
 [node name="Rock2" type="RigidBody2D" unique_id=1598424085]
+collision_layer = 8
+collision_mask = 7
 mass = 3.0
 physics_material_override = ExtResource("1_k5tfo")
 

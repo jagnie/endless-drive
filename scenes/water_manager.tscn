@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bwh54o7pwva8n"]
+
+[ext_resource type="Script" uid="uid://bop6ufknujca3" path="res://scripts/water_manager.gd" id="1_wd8rl"]
+[ext_resource type="PackedScene" uid="uid://b6qe1wb7qhs0" path="res://scenes/water_chunk.tscn" id="2_7rruk"]
+
+[node name="WaterManager" type="Node2D" unique_id=2121632119]
+script = ExtResource("1_wd8rl")
+water_chunk = ExtResource("2_7rruk")

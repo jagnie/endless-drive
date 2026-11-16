@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b6qe1wb7qhs0"]
+
+[ext_resource type="Script" uid="uid://bgxk6s45o1kfm" path="res://scripts/water_chunk.gd" id="1_dl5w5"]
+
+[node name="WaterChunk" type="Node2D" unique_id=1430572680]
+z_index = 4
+script = ExtResource("1_dl5w5")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=5085358]
+color = Color(0.5803922, 0, 0.12156863, 0.65882355)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=357113791]
+collision_layer = 4
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=140685907]
