@@ -7,7 +7,7 @@ z_index = 4
 script = ExtResource("1_dl5w5")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=5085358]
-color = Color(0.5803922, 0, 0.12156863, 0.65882355)
+color = Color(0.17443508, 0.32037538, 0.4188025, 0.65882355)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=357113791]
 collision_layer = 4

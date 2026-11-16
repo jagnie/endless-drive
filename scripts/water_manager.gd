@@ -42,7 +42,7 @@ func create_chunk(chunk_idx: int) -> void:
 	chunk.position = Vector2(offset, 0.0)
 	add_child(chunk)
 	
-	chunk.setup(chunk_width, water_level, water_depth)
+	chunk.setup(chunk_width, -water_level, water_depth)
 	chunks[chunk_idx] = chunk
 
 func update_neighbors() -> void:
