@@ -15,10 +15,11 @@ signal seed_changed
 @export var world_seed := 12345
 
 #seed input spot
-@onready var seed_input : LineEdit = $"../CanvasLayer/HBoxContainer/SeedInput"
+@onready var seed_input : LineEdit = $"../CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/SeedInput"
 #biome label
-@onready var biome_label: Label = $"../CanvasLayer/HBoxContainer/BiomeLabel"
-@onready var moist_label: Label = $"../CanvasLayer/HBoxContainer/MoistureLabel"
+@onready var biome_label: Label = $"../CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/BiomeLabel"
+@onready var moist_label: Label = $"../CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MoistureLabel"
+@onready var fuel_manager: Node2D = $FuelManager
 
 var chunks: Dictionary = {}
 
@@ -33,7 +34,18 @@ func _ready() -> void:
 		sunlight_manager.time_changed.connect(update_ground_time)
 		update_ground_time(sunlight_manager.get_time_of_day())
 	update_chunks()
+	init_player_pos()
 
+
+func init_player_pos() -> void:
+	if not chunks.has(0):
+		create_chunk(0)
+	var terrain_chunk = chunks[0]
+	var y : float = terrain_chunk.get_surface_y(0)
+	#player.linear_velocity = Vector2.ZERO
+	#player.angular_velocity = 0.0
+	player.global_position = Vector2(0, y - 300)
+	print(player.global_position)
 
 func update_ground_time(time: float) -> void:
 	ground_material.set_shader_parameter("time_of_day", time)
@@ -46,6 +58,9 @@ func _on_seed_submitted(text: String) -> void:
 	for chunk in chunks.values():
 		chunk.queue_free()
 	chunks.clear()
+	fuel_manager.reset_spawns()
+	create_chunk(0)
+	init_player_pos()
 	# make new chunks
 	update_chunks()
 	$"../TreeManager".regenerate_plants()
@@ -105,3 +120,4 @@ func create_chunk(chunk_idx: int) -> void:
 	chunk.ground_material = ground_material
 	add_child(chunk)
 	chunks[chunk_idx] = chunk
+	fuel_manager.spawn(chunk_idx, chunk, world_seed)

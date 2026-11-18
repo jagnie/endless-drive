@@ -7,6 +7,11 @@ var wheels: Array[Node] = []
 @export var palette_material: ShaderMaterial
 @export var wheel_material: ShaderMaterial
 
+@export_group("fuel")
+@export var max_fuel := 100.0
+@export var fuel_consumption := 1.0
+var fuel := max_fuel
+
 @export_group("car controls")
 @export var speed := 1200.0
 @export var max_speed := 50.0 #angular velocity
@@ -131,12 +136,34 @@ func _physics_process(delta: float) -> void:
 		jump_buffer = 0.0
 	
 	for wheel in wheels:
-		if absf(direction) > 0.01:
+		if absf(direction) > 0.01 and fuel:
+			fuel -= fuel_consumption * delta
 			if direction > 0 and wheel.angular_velocity < max_speed:
 				wheel.apply_torque_impulse(speed*delta*60)
 			elif direction < 0 and wheel.angular_velocity > -max_speed:
 				wheel.apply_torque_impulse(-speed*delta*60)
-	
+	fuel = clampf(fuel, 0.0, max_fuel)
+	#print(fuel)
 	#air rotaiton
 	if not grounded:
 		apply_torque_impulse(-direction * air_rotation * delta * 60)
+
+
+func refuel(amount: float) -> void:
+	fuel = minf(fuel + amount, max_fuel)
+	print("refueled + ", amount)
+
+
+func increase_fuel(amount: float) -> void:
+	max_fuel += amount
+	fuel += amount
+	print("maximum upgraded + ", amount)
+
+
+func jump_upgrade(amount: float) -> void:
+	if jump_force < 1500.0:
+		jump_force = clampf(jump_force + amount, 500.0, 1500.0)
+		print("jump force: ", jump_force)
+	else:
+		fuel = minf(fuel + 5.0, max_fuel)
+		print(fuel)
