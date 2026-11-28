@@ -5,7 +5,7 @@ uniform sampler2D palette : source_color, filter_nearest;
 uniform sampler2D transition_palette : source_color, filter_nearest;
 uniform sampler2D night_palette : source_color, filter_nearest;
 
-instance uniform float modulation : hint_range(0.0, 1.5) = 1.0;
+uniform float modulation : hint_range(0.0, 1.5) = 1.0;
 
 uniform float time_of_day : hint_range(0.0, 1.0) = 1.0;
 

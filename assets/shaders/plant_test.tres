@@ -12,4 +12,5 @@ gradient = SubResource("Gradient_bawn3")
 resource_local_to_scene = true
 shader = ExtResource("1_bawn3")
 shader_parameter/palette = SubResource("GradientTexture1D_bawn3")
+shader_parameter/modulation = 1.0
 shader_parameter/time_of_day = 1.0
