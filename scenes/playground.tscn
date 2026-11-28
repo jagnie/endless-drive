@@ -1068,7 +1068,7 @@ position = Vector2(2228, -66)
 sunlight_manager = NodePath("../SunlightManager")
 palette_material = SubResource("ShaderMaterial_reluu")
 wheel_material = SubResource("ShaderMaterial_reluu")
-fuel_consumption = 0.2
+fuel_consumption = 0.5
 
 [node name="Rocks" type="Node2D" parent="." unique_id=1455059819]
 position = Vector2(1224, -53)
