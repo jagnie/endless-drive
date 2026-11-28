@@ -86,6 +86,8 @@ func update_plants() -> void:
 func create_plant_chunk(chunk_idx: int) -> void:
 	if plants == null or plants.plant_sets.is_empty():
 		return
+	if not terrain_manager.chunks.has(chunk_idx):
+		return
 	var start_time := Time.get_ticks_usec()
 	var terrain_chunk = terrain_manager.chunks[chunk_idx]
 	var container := Node2D.new()

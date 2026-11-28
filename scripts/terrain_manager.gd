@@ -61,10 +61,6 @@ func _on_seed_submitted(text: String) -> void:
 	create_chunk(0)
 	init_player_pos()
 	# make new chunks
-	update_chunks()
-	#$"../TreeManager".regenerate_plants()
-	#$"../GrassManager".regenerate_plants()
-	#$"../ShrubManager".regenerate_plants()
 	seed_changed.emit()
 	seed_input.release_focus()
 
@@ -124,4 +120,3 @@ func create_chunk(chunk_idx: int) -> void:
 	chunks[chunk_idx] = chunk
 	fuel_manager.spawn(chunk_idx, chunk, world_seed)
 	var time := Time.get_ticks_usec() - start_time
-	#print("chunk ", chunk_idx, ": ", time/1000.0, " ms")
