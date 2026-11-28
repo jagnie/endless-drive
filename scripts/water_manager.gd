@@ -37,6 +37,7 @@ func update_chunks() -> void:
 
 
 func create_chunk(chunk_idx: int) -> void:
+	var start_time := Time.get_ticks_usec()
 	var chunk = water_chunk.instantiate()
 	var offset := float(chunk_idx) * chunk_width
 	chunk.position = Vector2(offset, 0.0)
@@ -44,6 +45,8 @@ func create_chunk(chunk_idx: int) -> void:
 	
 	chunk.setup(chunk_width, -water_level, water_depth)
 	chunks[chunk_idx] = chunk
+	var time := Time.get_ticks_usec() - start_time
+	#print("water chunk ", chunk_idx, ": ", time/1000.0, " ms")
 
 func update_neighbors() -> void:
 	for chunk_idx in chunks:

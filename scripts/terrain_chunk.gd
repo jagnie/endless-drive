@@ -3,7 +3,7 @@ extends Node2D
 @export_group("terrain")
 @export var terrain_width := 1400.0 #pixels!
 @export var ground_y := 420.0
-@export var sample_spacing := 12.0
+@export var sample_spacing := 20.0
 @export var world_offset := 0.0 #offset for chunks
 @export var terrain_depth := 2000.0
 
@@ -46,9 +46,6 @@ extends Node2D
 
 @export_group("water")
 @export_range(0.0, 0.49999) var water_threshold := 0.2
-@export var water_basic := 0
-@export var water_mountains := 0
-@export var water_erosion := 0
 
 
 @onready var collision_shape : CollisionPolygon2D = $StaticBody2D/CollisionPolygon2D

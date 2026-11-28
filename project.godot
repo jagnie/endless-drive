@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="wektor-procedura"
+config/name="endless-drive"
 run/main_scene="uid://bvtrgsrewdgnu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://76lbvfmd2er8"

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://0cvayq54pfxg"]
 
-[ext_resource type="Texture2D" uid="uid://b8s3sulsv8ua1" path="res://assets/test_images/ball.svg" id="1_h2npa"]
 [ext_resource type="Script" uid="uid://3tgf83sqeapv" path="res://scripts/fuel.gd" id="1_vltxq"]
+[ext_resource type="Texture2D" uid="uid://83u8e7uexsa7" path="res://assets/bolt.png" id="2_vltxq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnniq"]
-radius = 59.841457
+radius = 30.066593
 
 [node name="Fuel" type="Area2D" unique_id=774655627]
 collision_layer = 8
@@ -12,7 +12,7 @@ collision_mask = 2
 script = ExtResource("1_vltxq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=172561267]
-texture = ExtResource("1_h2npa")
+texture = ExtResource("2_vltxq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803864115]
 shape = SubResource("CircleShape2D_lnniq")

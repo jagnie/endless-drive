@@ -42,7 +42,7 @@ func _ready() -> void:
 	update_palette(mid_color_1, mid_color_2, mid_color_3, "transition_palette")
 	update_palette(night_color_1, night_color_2, night_color_3, "night_palette")
 	
-	terrain_manager.seed_changed.connect(update_plants)
+	terrain_manager.seed_changed.connect(regenerate_plants)
 	sunlight_manager.time_changed.connect(update_daylight)
 
 
@@ -86,6 +86,7 @@ func update_plants() -> void:
 func create_plant_chunk(chunk_idx: int) -> void:
 	if plants == null or plants.plant_sets.is_empty():
 		return
+	var start_time := Time.get_ticks_usec()
 	var terrain_chunk = terrain_manager.chunks[chunk_idx]
 	var container := Node2D.new()
 	var chunk_offset : float = float(chunk_idx) * terrain_manager.chunk_width
@@ -128,6 +129,8 @@ func create_plant_chunk(chunk_idx: int) -> void:
 			x += maxf(1.0, actual_spacing + rng.randf_range(-plant_set.random_offset, plant_set.random_offset))
 	
 	plant_chunks[chunk_idx] = container
+	var time := Time.get_ticks_usec() - start_time
+	#print("plant chunk ", chunk_idx, ": ", time/1000.0, " ms")
 
 
 func regenerate_plants() -> void:

@@ -957,7 +957,7 @@ mod_min = 0.75
 
 [node name="WaterManager" parent="." unique_id=2121632119 node_paths=PackedStringArray("player") instance=ExtResource("9_q6c7b")]
 player = NodePath("../Player")
-water_level = -430.0
+water_level = -440.0
 
 [node name="ShrubManager" type="Node2D" parent="." unique_id=1414915129 node_paths=PackedStringArray("terrain_manager", "sunlight_manager")]
 script = ExtResource("1_mm0a5")

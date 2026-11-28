@@ -13,8 +13,6 @@ shader_parameter/night_color = Color(0.078431375, 0.08235294, 0.1254902, 1)
 [node name="TerrainChunk" type="Node2D" unique_id=644187882]
 z_index = 5
 script = ExtResource("1_6g70i")
-sample_spacing = 15.0
-biome_frequency = 0.001
 plains_basic = 0
 hills_mountains = 200
 mtn_basic = 30

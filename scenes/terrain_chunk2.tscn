@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://kdarnwp54qoi"]
+
+[ext_resource type="Script" uid="uid://4eidn4n67jlx" path="res://scripts/terrain_chunk.gd" id="1_uy48e"]
+[ext_resource type="Shader" uid="uid://1uci1fa28ia8" path="res://assets/shaders/ground.gdshader" id="2_lg2k3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6g70i"]
+shader = ExtResource("2_lg2k3")
+shader_parameter/time_of_day = 0.5
+shader_parameter/day_color = Color(0.10980392, 0.105882354, 0.019607844, 1)
+shader_parameter/mid_color = Color(0.12941177, 0.047058824, 0.007843138, 1)
+shader_parameter/night_color = Color(0.078431375, 0.08235294, 0.1254902, 1)
+
+[node name="TerrainChunk" type="Node2D" unique_id=644187882]
+z_index = 5
+script = ExtResource("1_uy48e")
+biome_frequency = 0.001
+basic_frequency = 0.0
+mountains_frequency = 0.0
+plains_basic = 0
+hills_mountains = 200
+mtn_basic = 30
+mtn_mountains = 600
+ground_material = SubResource("ShaderMaterial_6g70i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1033999554]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=132903674]
+
+[node name="GroundPolygon" type="Polygon2D" parent="." unique_id=920643395]

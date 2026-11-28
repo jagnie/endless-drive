@@ -108,6 +108,7 @@ func update_layer(chunks: Dictionary, camera_x: float, parallax: float, base_y: 
 
 
 func create_bg_chunk(chunks: Dictionary, chunk_idx: int, base_y: float, amplitude: float, seed_offset: int, material: ShaderMaterial) -> void:
+	var start_time := Time.get_ticks_usec()
 	var chunk := bg_chunk.instantiate()
 	var offset: float = float(chunk_idx) * chunk_width
 	add_child(chunk)
@@ -115,6 +116,8 @@ func create_bg_chunk(chunks: Dictionary, chunk_idx: int, base_y: float, amplitud
 	chunk.get_node("Polygon2D").material = material
 	chunk.setup(world_seed, offset, chunk_width, sample_spacing, terrain_depth, base_y, amplitude, bg_frequency, seed_offset)
 	chunks[chunk_idx] = chunk
+	var time := Time.get_ticks_usec() - start_time
+	#print("bg chunk ", chunk_idx, ": ", time/1000.0, " ms")
 
 
 func setup_layer_material(material: ShaderMaterial, day: Color, mid: Color, night: Color) -> void:

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://csxouti3dukkk"]
 
 [ext_resource type="Script" uid="uid://xv32l00avyn2" path="res://scripts/jump_upgrade.gd" id="1_h42ld"]
-[ext_resource type="Texture2D" uid="uid://d3h38bgfb5s05" path="res://assets/test_images/rect1.svg" id="2_h42ld"]
+[ext_resource type="Texture2D" uid="uid://d4mhnos84ddpa" path="res://assets/jump.png" id="2_h42ld"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnniq"]
-radius = 59.841457
+radius = 35.902645
 
 [node name="JumpUpgrade" type="Area2D" unique_id=774655627]
 collision_layer = 8

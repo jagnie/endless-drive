@@ -45,7 +45,6 @@ func init_player_pos() -> void:
 	#player.linear_velocity = Vector2.ZERO
 	#player.angular_velocity = 0.0
 	player.global_position = Vector2(0, y - 300)
-	print(player.global_position)
 
 func update_ground_time(time: float) -> void:
 	ground_material.set_shader_parameter("time_of_day", time)
@@ -63,9 +62,9 @@ func _on_seed_submitted(text: String) -> void:
 	init_player_pos()
 	# make new chunks
 	update_chunks()
-	$"../TreeManager".regenerate_plants()
-	$"../GrassManager".regenerate_plants()
-	$"../ShrubManager".regenerate_plants()
+	#$"../TreeManager".regenerate_plants()
+	#$"../GrassManager".regenerate_plants()
+	#$"../ShrubManager".regenerate_plants()
 	seed_changed.emit()
 	seed_input.release_focus()
 
@@ -103,11 +102,14 @@ func update_chunks() -> void:
 	#removing unnecessary chunks that are too far
 	for chunk_idx in chunks.keys():
 		if chunk_idx < first_chunk or chunk_idx > last_chunk:
+			fuel_manager.remove_chunk(chunk_idx)
 			chunks[chunk_idx].queue_free()
 			chunks.erase(chunk_idx)
 
 
 func create_chunk(chunk_idx: int) -> void:
+	var start_time := Time.get_ticks_usec()
+	
 	var chunk = chunk_scene.instantiate()
 	var offset := float(chunk_idx)*chunk_width
 	
@@ -121,3 +123,5 @@ func create_chunk(chunk_idx: int) -> void:
 	add_child(chunk)
 	chunks[chunk_idx] = chunk
 	fuel_manager.spawn(chunk_idx, chunk, world_seed)
+	var time := Time.get_ticks_usec() - start_time
+	#print("chunk ", chunk_idx, ": ", time/1000.0, " ms")

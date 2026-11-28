@@ -143,27 +143,22 @@ func _physics_process(delta: float) -> void:
 			elif direction < 0 and wheel.angular_velocity > -max_speed:
 				wheel.apply_torque_impulse(-speed*delta*60)
 	fuel = clampf(fuel, 0.0, max_fuel)
-	#print(fuel)
-	#air rotaiton
+	#air rotation
 	if not grounded:
 		apply_torque_impulse(-direction * air_rotation * delta * 60)
 
 
 func refuel(amount: float) -> void:
 	fuel = minf(fuel + amount, max_fuel)
-	print("refueled + ", amount)
 
 
 func increase_fuel(amount: float) -> void:
 	max_fuel += amount
 	fuel += amount
-	print("maximum upgraded + ", amount)
 
 
 func jump_upgrade(amount: float) -> void:
 	if jump_force < 1500.0:
 		jump_force = clampf(jump_force + amount, 500.0, 1500.0)
-		print("jump force: ", jump_force)
 	else:
 		fuel = minf(fuel + 5.0, max_fuel)
-		print(fuel)
