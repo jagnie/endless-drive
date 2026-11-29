@@ -5,15 +5,13 @@ uniform sampler2D palette : source_color, filter_nearest;
 uniform sampler2D transition_palette : source_color, filter_nearest;
 uniform sampler2D night_palette : source_color, filter_nearest;
 
-uniform float modulation : hint_range(0.0, 1.5) = 1.0;
-
 uniform float time_of_day : hint_range(0.0, 1.0) = 1.0;
 
 
 void fragment() {
 	// Called for every pixel the material is visible on.
 	vec4 tex_color = texture(TEXTURE, UV);
-	float grayscale = clamp(tex_color.r * modulation, 0.0, 1.0);
+	float grayscale = clamp(tex_color.r, 0.0, 1.0);
 	vec4 day_color = texture(palette, vec2(grayscale, 0.0));
 	vec4 mid_color = texture(transition_palette, vec2(grayscale, 0.0));
 	vec4 night_color = texture(night_palette, vec2(grayscale, 0.0));

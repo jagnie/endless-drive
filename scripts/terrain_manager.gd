@@ -42,8 +42,6 @@ func init_player_pos() -> void:
 		create_chunk(0)
 	var terrain_chunk = chunks[0]
 	var y : float = terrain_chunk.get_surface_y(0)
-	#player.linear_velocity = Vector2.ZERO
-	#player.angular_velocity = 0.0
 	player.global_position = Vector2(0, y - 300)
 
 func update_ground_time(time: float) -> void:

@@ -96,7 +96,7 @@ func create_plant_chunk(chunk_idx: int) -> void:
 	add_child(container)
 	#new random sqeuence for every chunk
 	var rng := RandomNumberGenerator.new()
-	rng.seed = terrain_manager.world_seed + chunk_idx * 123
+	rng.seed = hash(Vector2i(terrain_manager.world_seed, chunk_idx))
 	
 	for plant_set in plants.plant_sets:
 		if plant_set.plant_scenes.is_empty():
@@ -116,7 +116,8 @@ func create_plant_chunk(chunk_idx: int) -> void:
 				var plant = plant_set.plant_scenes[scene_idx].instantiate()
 				
 				var modulation := rng.randf_range(mod_min, mod_max)
-				plant.set_instance_shader_parameter("modulation", modulation)
+				#plant.set_instance_shader_parameter("modulation", modulation)
+				plant.modulate = Color(modulation, modulation, modulation, 1.0)
 				
 				if palette_material:
 					plant.material = palette_material
